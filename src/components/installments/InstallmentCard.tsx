@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { CheckCircle, Trash2, Calendar, Pencil, Check, X, ChevronDown, ChevronUp, Undo2 } from 'lucide-react'
 import { formatCOP } from '@/lib/currency'
-import { parseMoney, toInputAmount, currencyInfo } from '@/lib/money'
+import { parseMoney, toInputAmount } from '@/lib/money'
 import { formatDate, daysUntil } from '@/lib/dates'
 import { db } from '@/lib/db'
 import type { Installment, InstallmentPayment, PaymentLogEntry } from '@/types'
 import { ReminderButton, type ReminderState } from '@/components/reminders/ReminderDialog'
 import { iconButton } from '@/components/ui/styles'
+import { AmountInput } from '@/components/ui/AmountInput'
 
 interface Props {
   installment: Installment
@@ -59,19 +60,19 @@ export function InstallmentCard({
   return (
     <article
       aria-label={`Cuota ${inst.name}`}
-      className={`bg-bg-card border rounded-xl p-4 ${done ? 'border-accent-green/40' : isLate ? 'border-accent-red/40' : 'border-bg-border'}`}
+      className={`glass rounded-2xl p-4 ${done ? 'border-accent-green/40' : isLate ? 'border-accent-red/40' : 'border-bg-border'}`}
     >
       <div className="flex items-start justify-between gap-2 mb-3 min-w-0">
         <div className="min-w-0 flex-1">
-          <h3 className="text-sm font-medium text-white truncate">{inst.name}</h3>
-          {inst.notes && <p className="text-xs text-gray-400 mt-0.5 truncate">{inst.notes}</p>}
+          <h3 className="text-base font-semibold text-white truncate">{inst.name}</h3>
+          {inst.notes && <p className="text-xs text-gray-400 mt-1 truncate">{inst.notes}</p>}
         </div>
         {!done && (
           <button
             type="button"
             onClick={() => onPay(inst)}
             aria-label={`Pagar cuota de ${inst.name}`}
-            className="shrink-0 text-xs font-medium bg-accent-green/10 hover:bg-accent-green/20 text-accent-green border border-accent-green/40 px-3 py-2 rounded-lg transition-colors"
+            className="shrink-0 h-12 text-sm font-semibold bg-emerald-400/15 hover:bg-emerald-400/25 text-emerald-300 border border-emerald-400/40 px-6 rounded-2xl transition-colors"
           >
             Pagar
           </button>
@@ -90,7 +91,7 @@ export function InstallmentCard({
           aria-valuemax={inst.total_months}
           aria-valuenow={inst.paid_months}
           aria-valuetext={`${inst.paid_months} de ${inst.total_months} cuotas pagadas`}
-          className="w-full bg-bg-elevated rounded-full h-2"
+          className="w-full bg-white/[0.06] rounded-full h-2"
         >
           <div
             className={`h-2 rounded-full transition-all ${done ? 'bg-accent-green' : 'bg-accent-indigo'}`}
@@ -100,21 +101,20 @@ export function InstallmentCard({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-gray-400">
-        <div className="flex items-center gap-1.5 min-w-0">
+        <div className="flex items-center gap-2 min-w-0">
           {editingAmount ? (
             <div className="flex items-center gap-1">
-              <input
+              <AmountInput
                 value={amountValue}
-                onChange={(e) => { setAmountValue(e.target.value); setAmountError(false) }}
+                onValueChange={(v) => { setAmountValue(v); setAmountError(false) }}
                 onKeyDown={(e) => { if (e.key === 'Enter') saveAmount(); if (e.key === 'Escape') setEditingAmount(false) }}
-                inputMode={currencyInfo().decimals === 0 ? 'numeric' : 'decimal'}
                 autoFocus
                 aria-label={`Nuevo monto mensual de ${inst.name}`}
                 aria-invalid={amountError || undefined}
-                className={`w-28 bg-bg-elevated border rounded-lg px-2 py-1.5 text-sm text-white outline-none ${amountError ? 'border-accent-red' : 'border-accent-indigo'}`}
+                className={`w-32 h-12 bg-white/[0.06] border rounded-2xl px-3 text-base text-white outline-none ${amountError ? 'border-accent-red' : 'border-accent-indigo'}`}
               />
-              <button type="button" onClick={saveAmount} aria-label="Guardar monto" className={`${iconButton} text-accent-green`}><Check size={15} aria-hidden="true" /></button>
-              <button type="button" onClick={() => { setEditingAmount(false); setAmountError(false) }} aria-label="Cancelar" className={iconButton}><X size={15} aria-hidden="true" /></button>
+              <button type="button" onClick={saveAmount} aria-label="Guardar monto" className={`${iconButton} text-emerald-300`}><Check size={20} aria-hidden="true" /></button>
+              <button type="button" onClick={() => { setEditingAmount(false); setAmountError(false) }} aria-label="Cancelar" className={iconButton}><X size={20} aria-hidden="true" /></button>
             </div>
           ) : (
             <>
@@ -127,7 +127,7 @@ export function InstallmentCard({
                   className={`${iconButton} w-8 h-8`}
                   aria-label={`Cambiar monto mensual de ${inst.name}`}
                 >
-                  <Pencil size={12} aria-hidden="true" />
+                  <Pencil size={16} aria-hidden="true" />
                 </button>
               )}
             </>
@@ -173,10 +173,10 @@ export function InstallmentCard({
         <div className="flex items-center shrink-0">
           {!done && <ReminderButton name={inst.name} state={reminder} onClick={() => onReminder(inst)} />}
           <button type="button" onClick={() => onEdit(inst)} className={iconButton} aria-label={`Editar cuota ${inst.name}`}>
-            <Pencil size={14} aria-hidden="true" />
+            <Pencil size={16} aria-hidden="true" />
           </button>
           <button type="button" onClick={() => onDelete(inst)} className={`${iconButton} hover:text-rose-400`} aria-label={`Eliminar cuota ${inst.name}`}>
-            <Trash2 size={14} aria-hidden="true" />
+            <Trash2 size={16} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -201,7 +201,7 @@ export function InstallmentCard({
             <button
               type="button"
               onClick={() => onUndoPay(inst)}
-              className="inline-flex items-center gap-1.5 text-xs text-accent-cyan py-2"
+              className="inline-flex items-center gap-2 text-xs text-accent-cyan py-2"
             >
               <Undo2 size={12} aria-hidden="true" /> Deshacer el último pago
             </button>

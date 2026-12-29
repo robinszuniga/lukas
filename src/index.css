@@ -2,11 +2,107 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Fuentes incluidas en la app (funcionan sin internet). Solo el juego latino,
+ * que cubre el español: tildes, ñ, ¿ ¡ y €. Licencia SIL Open Font License 1.1.
+ */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+}
+
 /* Safe area insets para punch-hole camera y gesture bar de Android */
 :root {
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
 }
+
+html {
+  background: #07080d;
+}
+
+body {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Luz ambiental: manchas de color quietas detrás de todo el contenido.
+ * Nunca van encima del texto, así que no afectan su contraste.
+ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(420px 420px at -60px -80px, rgba(99, 102, 241, 0.40), transparent 70%),
+    radial-gradient(380px 380px at calc(100% + 60px) 38%, rgba(34, 211, 238, 0.20), transparent 70%),
+    radial-gradient(400px 400px at -40px 92%, rgba(168, 85, 247, 0.18), transparent 70%);
+}
+
+/*
+ * Vidrio en capas.
+ * 1 · .glass         tarjetas: translúcidas, sin desenfoque (detrás solo hay luz suave,
+ *                    así que desenfocar no se notaría y gastaría batería).
+ * 2 · .glass-strong  lo más importante de la pantalla (el saldo libre).
+ * 3 · .glass-bar     lo que va encima del contenido que se desplaza: barra de abajo,
+ *     .glass-sheet   ventanas y avisos. Aquí sí se desenfoca lo que pasa por detrás.
+ */
+@layer components {
+  .glass {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+  .glass-strong {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 48px rgba(79, 70, 229, 0.24);
+  }
+  .glass-bar {
+    background-color: rgba(12, 13, 20, 0.72);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+  }
+  .glass-sheet {
+    background-color: rgba(18, 19, 30, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 -8px 48px rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+  }
+}
+
+/*
+ * Sin vidrio: superficies sólidas del mismo tono. Se usa cuando el navegador no
+ * desenfoca, cuando el sistema pide menos transparencia o cuando la persona
+ * apaga «Efecto vidrio» en Ajustes (clase .no-glass en <html>).
+ */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-bar { background-color: #0c0d14; }
+  .glass-sheet { background-color: #12131e; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background-color: #141623; }
+  .glass-strong { background-image: none; background-color: #1b1d33; }
+  .glass-bar { background-color: #0c0d14; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass-sheet { background-color: #12131e; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.no-glass .glass { background-color: #141623; }
+.no-glass .glass-strong { background-image: none; background-color: #1b1d33; }
+.no-glass .glass-bar { background-color: #0c0d14; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.no-glass .glass-sheet { background-color: #12131e; -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 * {
   scrollbar-width: thin;

@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { amountErrorMessage, currencyInfo, parseMoney, toInputAmount } from '@/lib/money'
+import { amountErrorMessage, parseMoney, toInputAmount } from '@/lib/money'
 import type { Goal } from '@/types'
 import { Modal } from '@/components/ui/Modal'
 import { Field, FormError } from '@/components/ui/Field'
 import { inputClass, primaryButton, secondaryButton } from '@/components/ui/styles'
+import { AmountInput } from '@/components/ui/AmountInput'
 
 const EMOJIS: { emoji: string; name: string }[] = [
   { emoji: '🎯', name: 'Diana' }, { emoji: '✈️', name: 'Avión' }, { emoji: '🏍️', name: 'Moto' },
@@ -47,7 +48,6 @@ export function GoalForm({ initial, onSave, onClose }: Props) {
     }
   }
 
-  const mode = currencyInfo().decimals === 0 ? 'numeric' : 'decimal'
   // Si la meta ya tenía un emoji que no está en la lista, se conserva como opción
   const options = EMOJIS.some((e) => e.emoji === emoji) ? EMOJIS : [{ emoji, name: 'Actual' }, ...EMOJIS]
 
@@ -73,8 +73,8 @@ export function GoalForm({ initial, onSave, onClose }: Props) {
                 onClick={() => setEmoji(e.emoji)}
                 aria-label={e.name}
                 aria-pressed={emoji === e.emoji}
-                className={`text-xl w-11 h-11 rounded-lg transition-colors border ${
-                  emoji === e.emoji ? 'bg-accent-indigo/20 border-accent-indigo' : 'bg-bg-elevated border-transparent hover:border-bg-field'
+                className={`text-xl w-12 h-12 rounded-xl transition-colors border ${
+                  emoji === e.emoji ? 'bg-accent-indigo/20 border-accent-indigo' : 'bg-white/[0.06] border-transparent hover:border-bg-field'
                 }`}
               >
                 <span aria-hidden="true">{e.emoji}</span>
@@ -89,10 +89,10 @@ export function GoalForm({ initial, onSave, onClose }: Props) {
 
         <div className="grid grid-cols-2 gap-3">
           <Field label="Meta total" error={errors.target}>
-            {(c) => <input {...c} value={targetAmount} onChange={(e) => setTargetAmount(e.target.value)} placeholder="3000000" inputMode={mode} autoComplete="off" className={inputClass} required />}
+            {(c) => <AmountInput {...c} value={targetAmount} onValueChange={setTargetAmount} placeholder="3000000" className={inputClass} required />}
           </Field>
           <Field label="Ya tengo" error={errors.saved}>
-            {(c) => <input {...c} value={savedAmount} onChange={(e) => setSavedAmount(e.target.value)} placeholder="0" inputMode={mode} autoComplete="off" className={inputClass} />}
+            {(c) => <AmountInput {...c} value={savedAmount} onValueChange={setSavedAmount} placeholder="0" className={inputClass} />}
           </Field>
         </div>
 

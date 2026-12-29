@@ -9,7 +9,8 @@ import { useDeleteWithUndo } from '@/hooks/useDeleteWithUndo'
 import { currentMonth, formatDate, monthLabel } from '@/lib/dates'
 import { formatCOP } from '@/lib/currency'
 import { getCurrencyCode, plainAmount } from '@/lib/money'
-import { CATEGORY_ICONS, CATEGORY_COLORS } from '@/types'
+import { CATEGORY_COLORS } from '@/types'
+import { CategoryIcon } from '@/components/ui/CategoryIcon'
 import type { BalancePlan, Transaction } from '@/types'
 import { iconButton } from '@/components/ui/styles'
 import { describeMove } from '@/lib/paymentMethod'
@@ -96,7 +97,7 @@ export function Historial() {
   const maxCat = topCategories[0]?.total ?? 0
 
   return (
-    <div className="px-4 pt-4">
+    <div className="px-4 pt-6">
       <Header
         title="Historial"
         subtitle="Todos tus movimientos"
@@ -137,21 +138,21 @@ export function Historial() {
       )}
 
       {topCategories.length > 0 && !search && !category && (
-        <section aria-label="Categorías con más gasto" className="bg-bg-card border border-bg-border rounded-2xl p-4 mb-4 space-y-2">
-          <h2 className="text-[11px] text-gray-400 uppercase tracking-wide">En qué se fue</h2>
+        <section aria-label="Categorías con más gasto" className="glass rounded-3xl p-4 mb-4 space-y-2">
+          <h2 className="text-xs text-gray-400 uppercase tracking-wide">En qué se fue</h2>
           {topCategories.map((c) => (
             <button
               key={c.category}
               type="button"
               onClick={() => setCategory(c.category)}
               aria-label={`${c.category}: ${formatCOP(c.total)}. Filtrar por esta categoría`}
-              className="w-full text-left py-0.5"
+              className="w-full text-left py-1"
             >
               <div className="flex items-center justify-between text-xs mb-1 gap-2">
-                <span className="text-gray-200 truncate"><span aria-hidden="true">{CATEGORY_ICONS[c.category]} </span>{c.category}</span>
+                <span className="text-gray-200 truncate flex items-center gap-2"><CategoryIcon category={c.category} size={16} className="text-indigo-200 shrink-0" />{c.category}</span>
                 <span className="text-gray-200 shrink-0">{formatCOP(c.total)}</span>
               </div>
-              <div className="h-1.5 bg-bg-elevated rounded-full overflow-hidden" aria-hidden="true">
+              <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden" aria-hidden="true">
                 <div className="h-full rounded-full" style={{ width: `${maxCat ? (c.total / maxCat) * 100 : 0}%`, background: CATEGORY_COLORS[c.category] }} />
               </div>
             </button>
@@ -177,7 +178,7 @@ export function Historial() {
       {loading ? (
         <div className="space-y-2" aria-hidden="true">
           {[1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="h-16 bg-bg-card border border-bg-border rounded-xl animate-pulse" />
+            <div key={i} className="h-16 glass rounded-2xl animate-pulse" />
           ))}
         </div>
       ) : (

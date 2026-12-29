@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Plus, ArrowLeft, Pencil, Trash2 } from 'lucide-react'
+import { Plus, ArrowLeft, Pencil, Trash2, Calculator } from 'lucide-react'
 import { Header } from '@/components/layout/Header'
 import { BudgetBar } from '@/components/budgets/BudgetBar'
 import { useBudgetLines } from '@/hooks/useBudgetLines'
@@ -9,7 +9,8 @@ import { Modal } from '@/components/ui/Modal'
 import { Field, FormError } from '@/components/ui/Field'
 import { iconButton, inputClass, primaryButton, secondaryButton } from '@/components/ui/styles'
 import { formatCOP } from '@/lib/currency'
-import { amountErrorMessage, currencyInfo, parseMoney, toInputAmount } from '@/lib/money'
+import { amountErrorMessage, parseMoney, toInputAmount } from '@/lib/money'
+import { AmountInput } from '@/components/ui/AmountInput'
 import { monthLabel } from '@/lib/dates'
 import { NEAR_LIMIT, type BudgetLine } from '@/lib/budgets'
 import { CATEGORIES } from '@/types'
@@ -69,13 +70,11 @@ function BudgetForm({ editing, available, onSave, onClose }: FormProps) {
           hint={`Te avisamos al llegar al ${Math.round(NEAR_LIMIT * 100)} % y cuando lo superes.`}
         >
           {(c) => (
-            <input
+            <AmountInput
               {...c}
               value={limit}
-              onChange={(e) => { setLimit(e.target.value); setLimitError(null) }}
+              onValueChange={(v) => { setLimit(v); setLimitError(null) }}
               placeholder="600000"
-              inputMode={currencyInfo().decimals === 0 ? 'numeric' : 'decimal'}
-              autoComplete="off"
               data-autofocus
               className={inputClass}
               required
@@ -122,7 +121,7 @@ export function Presupuestos() {
   }
 
   return (
-    <div className="px-4 pt-4">
+    <div className="px-4 pt-6">
       <Header
         title="Presupuestos"
         subtitle={`Límites de gasto de ${monthLabel(month)}`}
@@ -134,7 +133,7 @@ export function Presupuestos() {
               onClick={() => setShowForm(true)}
               disabled={available.length === 0}
               aria-label="Nuevo presupuesto"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-60 disabled:cursor-not-allowed"
+              className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-[0_8px_24px_rgba(79,70,229,0.35)] disabled:opacity-60 disabled:cursor-not-allowed"
             >
               <Plus size={18} aria-hidden="true" />
             </button>
@@ -147,11 +146,11 @@ export function Presupuestos() {
 
       {loading ? (
         <div className="space-y-3" aria-hidden="true">
-          {[1, 2, 3].map((i) => <div key={i} className="h-24 bg-bg-card border border-bg-border rounded-xl animate-pulse" />)}
+          {[1, 2, 3].map((i) => <div key={i} className="h-24 glass rounded-2xl animate-pulse" />)}
         </div>
       ) : lines.length === 0 ? (
         <div className="text-center py-14 text-gray-400">
-          <p className="text-4xl mb-3" aria-hidden="true">🧮</p>
+          <Calculator className="mx-auto mb-4 text-indigo-200" size={40} strokeWidth={1.5} aria-hidden="true" />
           <p className="text-sm text-gray-200 mb-1">Aún no tienes presupuestos</p>
           <p className="text-xs max-w-xs mx-auto mb-5">
             Pon un límite mensual a una categoría (por ejemplo, Alimentación) y Lukas te avisa cuando te acerques o lo superes.
@@ -159,25 +158,25 @@ export function Presupuestos() {
           <button
             type="button"
             onClick={() => setShowForm(true)}
-            className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium px-4 py-2.5 rounded-xl"
+            className="inline-flex items-center gap-2 h-12 px-6 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-2xl shadow-[0_8px_24px_rgba(79,70,229,0.35)]"
           >
             <Plus size={16} aria-hidden="true" /> Crear mi primer presupuesto
           </button>
         </div>
       ) : (
         <>
-          <section aria-label="Resumen de presupuestos" className="bg-bg-card border border-bg-border rounded-2xl p-4 mb-4">
+          <section aria-label="Resumen de presupuestos" className="glass rounded-3xl p-4 mb-4">
             <dl className="grid grid-cols-3 gap-2">
               <div>
-                <dt className="text-[11px] text-gray-400">Presupuestado</dt>
+                <dt className="text-xs text-gray-400">Presupuestado</dt>
                 <dd className="text-sm font-semibold text-white">{formatCOP(totals.limit)}</dd>
               </div>
               <div>
-                <dt className="text-[11px] text-gray-400">Gastado</dt>
+                <dt className="text-xs text-gray-400">Gastado</dt>
                 <dd className="text-sm font-semibold text-white">{formatCOP(totals.spent)}</dd>
               </div>
               <div>
-                <dt className="text-[11px] text-gray-400">{totals.remaining >= 0 ? 'Queda' : 'Excedido'}</dt>
+                <dt className="text-xs text-gray-400">{totals.remaining >= 0 ? 'Queda' : 'Excedido'}</dt>
                 <dd className={`text-sm font-semibold ${totals.remaining >= 0 ? 'text-accent-green' : 'text-rose-400'}`}>
                   {formatCOP(Math.abs(totals.remaining))}
                 </dd>
@@ -196,7 +195,7 @@ export function Presupuestos() {
             {lines.map((line) => (
               <li
                 key={line.category}
-                className={`bg-bg-card border rounded-xl pl-4 pr-2 py-3 ${
+                className={`glass rounded-2xl p-4 ${
                   line.state === 'over' ? 'border-accent-red/50' : line.state === 'near' ? 'border-accent-yellow/50' : 'border-bg-border'
                 }`}
               >
@@ -205,10 +204,10 @@ export function Presupuestos() {
                   actions={
                     <>
                       <button type="button" onClick={() => setEditing(line)} className={`${iconButton} ml-1`} aria-label={`Editar límite de ${line.category}`}>
-                        <Pencil size={14} aria-hidden="true" />
+                        <Pencil size={16} aria-hidden="true" />
                       </button>
                       <button type="button" onClick={() => remove(line)} className={`${iconButton} hover:text-rose-400`} aria-label={`Quitar presupuesto de ${line.category}`}>
-                        <Trash2 size={14} aria-hidden="true" />
+                        <Trash2 size={16} aria-hidden="true" />
                       </button>
                     </>
                   }
@@ -219,7 +218,7 @@ export function Presupuestos() {
         </>
       )}
 
-      <section aria-label="Cómo funcionan" className="text-xs text-gray-400 mt-6 space-y-1.5">
+      <section aria-label="Cómo funcionan" className="text-xs text-gray-400 mt-6 space-y-2">
         <h2 className="text-gray-200 font-medium">Cómo se calcula</h2>
         <p>Se suman los <strong className="font-medium text-gray-200">gastos</strong> del mes en curso de cada categoría. Los ingresos no cuentan.</p>
         <p>Si editas el monto de un movimiento, lo eliminas, lo cambias de categoría o de mes, el presupuesto se actualiza al instante.</p>

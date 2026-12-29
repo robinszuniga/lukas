@@ -1,15 +1,16 @@
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus, CreditCard as CardIcon, Landmark } from 'lucide-react'
 import { Header } from '@/components/layout/Header'
 import { CreditCardCard } from '@/components/cards/CreditCardCard'
 import { AccountRow } from '@/components/accounts/AccountRow'
 import { useCards, useAccounts } from '@/hooks/useLists'
 import { useDeleteWithUndo } from '@/hooks/useDeleteWithUndo'
 import { formatCOP } from '@/lib/currency'
-import { amountErrorMessage, currencyInfo, parseMoney, toInputAmount } from '@/lib/money'
+import { amountErrorMessage, parseMoney, toInputAmount } from '@/lib/money'
 import { Modal } from '@/components/ui/Modal'
 import { Field, FormError } from '@/components/ui/Field'
 import { inputClass, primaryButton, secondaryButton, tabClass } from '@/components/ui/styles'
+import { AmountInput } from '@/components/ui/AmountInput'
 import type { CreditCard, Account } from '@/types'
 
 const BANK_COLORS: Record<string, string> = {
@@ -58,7 +59,6 @@ function CardForm({ initial, onSave, onClose }: {
   const [billingDay, setBillingDay] = useState(initial?.billing_day ? String(initial.billing_day) : '')
   const [errors, setErrors] = useState<{ bank?: string; lastFour?: string; limit?: string; balance?: string; day?: string }>({})
   const [error, setError] = useState<string | null>(null)
-  const mode = currencyInfo().decimals === 0 ? 'numeric' : 'decimal'
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -122,10 +122,10 @@ function CardForm({ initial, onSave, onClose }: {
             {(c) => <input {...c} value={lastFour} onChange={(e) => setLastFour(e.target.value.replace(/\D/g, '').slice(0, 4))} placeholder="1234" maxLength={4} inputMode="numeric" autoComplete="off" className={inputClass} />}
           </Field>
           <Field label="Cupo total" error={errors.limit}>
-            {(c) => <input {...c} value={limit} onChange={(e) => setLimit(e.target.value)} placeholder="5000000" inputMode={mode} autoComplete="off" className={inputClass} required />}
+            {(c) => <AmountInput {...c} value={limit} onValueChange={setLimit} placeholder="5000000" className={inputClass} required />}
           </Field>
           <Field label="Factura actual" error={errors.balance}>
-            {(c) => <input {...c} value={balance} onChange={(e) => setBalance(e.target.value)} placeholder="0" inputMode={mode} autoComplete="off" className={inputClass} />}
+            {(c) => <AmountInput {...c} value={balance} onValueChange={setBalance} placeholder="0" className={inputClass} />}
           </Field>
           <Field label="Día de pago" error={errors.day}>
             {(c) => <input {...c} type="number" value={billingDay} onChange={(e) => setBillingDay(e.target.value)} placeholder="15" min={1} max={31} className={inputClass} />}
@@ -193,13 +193,11 @@ function AccountForm({ initial, onSave, onClose }: {
         )}
         <Field label="Saldo actual" error={errors.balance}>
           {(c) => (
-            <input
+            <AmountInput
               {...c}
               value={balance}
-              onChange={(e) => setBalance(e.target.value)}
+              onValueChange={setBalance}
               placeholder="500000"
-              inputMode={currencyInfo().decimals === 0 ? 'numeric' : 'decimal'}
-              autoComplete="off"
               className={inputClass}
             />
           )}
@@ -256,7 +254,7 @@ export function Tarjetas() {
   const addLabel = tab === 'cards' ? 'Nueva tarjeta' : 'Nueva cuenta'
 
   return (
-    <div className="px-4 pt-4">
+    <div className="px-4 pt-6">
       <Header
         title={tab === 'cards' ? 'Tarjetas' : 'Cuentas'}
         subtitle={tab === 'cards' ? 'Resumen de tu deuda en tarjetas' : 'Saldos reales de tus cuentas'}
@@ -266,7 +264,7 @@ export function Tarjetas() {
             type="button"
             onClick={() => setShowForm(true)}
             aria-label={addLabel}
-            className="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm px-3 py-2 rounded-lg transition-colors"
+            className="inline-flex items-center justify-center gap-2 h-12 min-w-12 px-3 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-2xl shadow-[0_8px_24px_rgba(79,70,229,0.35)] transition-colors"
           >
             <Plus size={16} aria-hidden="true" />
             <span className="hidden sm:inline">{addLabel}</span>
@@ -274,7 +272,7 @@ export function Tarjetas() {
         }
       />
 
-      <div role="group" aria-label="Ver" className="flex gap-1 mb-4 bg-bg-card border border-bg-border rounded-xl p-1 w-fit">
+      <div role="group" aria-label="Ver" className="flex gap-1 mb-4 glass rounded-2xl p-1 w-fit">
         <button type="button" aria-pressed={tab === 'cards'} onClick={() => setTab('cards')} className={tabClass(tab === 'cards')}>Tarjetas</button>
         <button type="button" aria-pressed={tab === 'accounts'} onClick={() => setTab('accounts')} className={tabClass(tab === 'accounts')}>Cuentas</button>
       </div>
@@ -291,11 +289,11 @@ export function Tarjetas() {
 
           {loading ? (
             <div className="space-y-4" aria-hidden="true">
-              {[1, 2].map((i) => <div key={i} className="h-52 bg-bg-card border border-bg-border rounded-xl animate-pulse" />)}
+              {[1, 2].map((i) => <div key={i} className="h-52 glass rounded-2xl animate-pulse" />)}
             </div>
           ) : cards.length === 0 ? (
             <div className="text-center py-16 text-gray-400">
-              <p className="text-4xl mb-3" aria-hidden="true">💳</p>
+              <CardIcon className="mx-auto mb-4 text-indigo-200" size={40} strokeWidth={1.5} aria-hidden="true" />
               <p className="text-sm">Registra tus tarjetas de crédito</p>
             </div>
           ) : (
@@ -318,11 +316,11 @@ export function Tarjetas() {
 
           {accLoading ? (
             <div className="space-y-2" aria-hidden="true">
-              {[1, 2].map((i) => <div key={i} className="h-14 bg-bg-card border border-bg-border rounded-xl animate-pulse" />)}
+              {[1, 2].map((i) => <div key={i} className="h-14 glass rounded-2xl animate-pulse" />)}
             </div>
           ) : accounts.length === 0 ? (
             <div className="text-center py-16 text-gray-400">
-              <p className="text-4xl mb-3" aria-hidden="true">🏦</p>
+              <Landmark className="mx-auto mb-4 text-indigo-200" size={40} strokeWidth={1.5} aria-hidden="true" />
               <p className="text-sm">Registra tus cuentas: Bancolombia, Nequi, efectivo…</p>
               <p className="text-xs mt-1">Actualiza el saldo cuando quieras</p>
             </div>

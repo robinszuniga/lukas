@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { amountErrorMessage, currencyInfo, parseMoney, toInputAmount } from '@/lib/money'
+import { amountErrorMessage, parseMoney, toInputAmount } from '@/lib/money'
+import { AmountInput } from '@/components/ui/AmountInput'
 import { CATEGORIES } from '@/types'
 import type { Category, Recurring } from '@/types'
 import { Modal } from '@/components/ui/Modal'
@@ -65,13 +66,11 @@ export function RecurringForm({ initial, onSave, onClose }: Props) {
         <div className="grid grid-cols-2 gap-3">
           <Field label="Monto mensual" error={errors.amount}>
             {(c) => (
-              <input
+              <AmountInput
                 {...c}
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                onValueChange={setAmount}
                 placeholder="500000"
-                inputMode={currencyInfo().decimals === 0 ? 'numeric' : 'decimal'}
-                autoComplete="off"
                 className={inputClass}
                 required
               />

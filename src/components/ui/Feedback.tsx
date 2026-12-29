@@ -154,24 +154,22 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
             onMouseLeave={resume}
             onFocus={pause}
             onBlur={resume}
-            className={`pointer-events-auto max-w-lg mx-auto flex items-center gap-2 rounded-xl shadow-lg pl-4 pr-1.5 py-1.5 text-sm font-medium border ${
-              isError
-                ? 'bg-bg-elevated border-accent-red/60 text-white'
-                : 'bg-bg-elevated border-accent-green/60 text-white'
+            className={`glass-sheet pointer-events-auto max-w-lg mx-auto flex items-center gap-2 rounded-2xl pl-4 pr-1 py-1 text-sm font-medium text-white ${
+              isError ? 'border-accent-red/60' : 'border-accent-green/50'
             }`}
           >
             {isError
               ? <AlertTriangle size={16} className="text-rose-400 shrink-0" aria-hidden="true" />
               : <Check size={16} className="text-accent-green shrink-0" aria-hidden="true" />}
-            <span className="flex-1 min-w-0 py-1.5">{toastState.message}</span>
+            <span className="flex-1 min-w-0 py-2">{toastState.message}</span>
             {toastState.actionLabel && toastState.onAction && (
               <button
                 type="button"
                 onClick={runAction}
                 disabled={busy}
-                className="shrink-0 inline-flex items-center gap-1.5 text-accent-cyan font-semibold px-3 py-2 rounded-lg hover:bg-bg-card disabled:opacity-60"
+                className="shrink-0 h-12 inline-flex items-center gap-2 text-accent-cyan font-semibold px-4 rounded-xl hover:bg-white/[0.06] disabled:opacity-60"
               >
-                <Undo2 size={14} aria-hidden="true" />
+                <Undo2 size={16} aria-hidden="true" />
                 {toastState.actionLabel}
               </button>
             )}
@@ -179,7 +177,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
               type="button"
               onClick={dismiss}
               aria-label="Cerrar aviso"
-              className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-lg text-gray-400 hover:text-white"
+              className="shrink-0 w-12 h-12 inline-flex items-center justify-center rounded-xl text-gray-400 hover:text-white"
             >
               <X size={16} aria-hidden="true" />
             </button>
@@ -212,7 +210,7 @@ function ConfirmDialog({ options, onClose }: { options: ConfirmOptions; onClose:
       <div id={descId} className="space-y-3">
         {options.message && <p className="text-sm text-gray-200">{options.message}</p>}
         {options.details && options.details.length > 0 && (
-          <dl className="bg-bg-elevated border border-bg-border rounded-xl px-4 py-3 space-y-1.5">
+          <dl className="bg-white/[0.04] border border-bg-border rounded-2xl px-4 py-4 space-y-2">
             {options.details.map((d) => (
               <div key={d.label} className="flex items-baseline justify-between gap-3 text-sm">
                 <dt className="text-gray-400 shrink-0">{d.label}</dt>

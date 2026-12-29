@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { amountErrorMessage, currencyInfo, parseMoney, toInputAmount } from '@/lib/money'
+import { amountErrorMessage, parseMoney, toInputAmount } from '@/lib/money'
+import { AmountInput } from '@/components/ui/AmountInput'
 import type { Debt, DebtType } from '@/types'
 import { Modal } from '@/components/ui/Modal'
 import { Field, FormError } from '@/components/ui/Field'
@@ -47,8 +48,8 @@ export function DebtForm({ initial, onSave, onClose }: Props) {
       type="button"
       aria-pressed={type === value}
       onClick={() => setType(value)}
-      className={`py-2.5 rounded-lg text-sm font-medium transition-colors border ${
-        type === value ? activeClass : 'bg-bg-elevated border-bg-field text-gray-400 hover:text-gray-200'
+      className={`py-3 rounded-lg text-sm font-medium transition-colors border ${
+        type === value ? activeClass : 'bg-white/[0.06] border-bg-field text-gray-400 hover:text-gray-200'
       }`}
     >
       <span aria-hidden="true">{arrow} </span>{label}
@@ -78,13 +79,11 @@ export function DebtForm({ initial, onSave, onClose }: Props) {
 
         <Field label="Monto" error={errors.amount}>
           {(c) => (
-            <input
+            <AmountInput
               {...c}
               value={amount}
-              onChange={(e) => setAmount(e.target.value)}
+              onValueChange={setAmount}
               placeholder="80000"
-              inputMode={currencyInfo().decimals === 0 ? 'numeric' : 'decimal'}
-              autoComplete="off"
               className={inputClass}
               required
             />

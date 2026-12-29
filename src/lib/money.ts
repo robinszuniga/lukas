@@ -86,11 +86,15 @@ export function roundMoney(amount: number, code?: string): number {
   return Math.round((amount + Number.EPSILON) * factor) / factor
 }
 
-/** Texto para precargar un campo de monto: número simple, sin símbolo ni miles. */
+/**
+ * Texto para precargar un campo de monto, sin símbolo. En monedas sin centavos lleva
+ * los puntos de miles, igual que al escribir ("32.000"); con centavos, número simple ("12.50").
+ */
 export function toInputAmount(amount: number | null | undefined, code?: string): string {
   if (amount === null || amount === undefined || !Number.isFinite(amount)) return ''
   const info = currencyInfo(code)
   const rounded = roundMoney(amount, info.code)
+  if (info.decimals === 0) return formatWhileTyping(String(Math.round(rounded)), info.code)
   return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(info.decimals)
 }
 

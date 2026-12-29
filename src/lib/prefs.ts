@@ -12,6 +12,7 @@ export const REMINDERS_ON_KEY = 'lukas_reminders_on'
 export const REMINDER_DAYS_KEY = 'lukas_reminder_days'
 export const NOTIFICATIONS_ON_KEY = 'lukas_notifications_on'
 export const AI_CONTEXT_KEY = 'lukas_ai_share_context'
+export const GLASS_ON_KEY = 'lukas_glass_on'
 
 export const DEFAULT_REMINDER_DAYS = 3
 export const REMINDER_DAY_OPTIONS = [0, 1, 2, 3, 5, 7] as const
@@ -93,6 +94,26 @@ export function getNotificationsOn(): boolean {
 export function setNotificationsOn(on: boolean): void {
   storageSet(NOTIFICATIONS_ON_KEY, on ? '1' : '0')
   changed()
+}
+
+/**
+ * Efecto vidrio (translucidez y desenfoque): preferencia de este dispositivo, no va al
+ * respaldo. Apagado, todo usa superficies sólidas; útil en celulares lentos.
+ */
+export function getGlassOn(): boolean {
+  return parseBool(storageGet(GLASS_ON_KEY), true)
+}
+
+export function setGlassOn(on: boolean): void {
+  storageSet(GLASS_ON_KEY, on ? '1' : '0')
+  applyGlass()
+  changed()
+}
+
+/** Refleja la preferencia en <html> (clase .no-glass). */
+export function applyGlass(): void {
+  const root = (globalThis as { document?: Document }).document?.documentElement
+  root?.classList.toggle('no-glass', !getGlassOn())
 }
 
 /** Bloque `preferences` que se escribe en el respaldo. */

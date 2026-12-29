@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Trash2, Pencil, Check, X, RefreshCw } from 'lucide-react'
 import { formatCOP } from '@/lib/currency'
-import { currencyInfo, parseMoney, toInputAmount } from '@/lib/money'
+import { parseMoney, toInputAmount } from '@/lib/money'
 import type { Account } from '@/types'
 import { iconButton } from '@/components/ui/styles'
+import { AmountInput } from '@/components/ui/AmountInput'
 
 interface Props {
   account: Account
@@ -28,49 +29,50 @@ export function AccountRow({ account, onUpdateBalance, onEdit, onDelete }: Props
   }
 
   return (
-    <li className="bg-bg-card border border-bg-border rounded-xl pl-4 pr-1.5 py-1.5 min-w-0">
-      <div className="flex items-center gap-3 min-w-0">
-        <span className="shrink-0 w-2.5 h-2.5 rounded-full" style={{ backgroundColor: account.color }} aria-hidden="true" />
-        <span className="text-sm text-gray-100 truncate flex-1 min-w-0 py-2">{account.name}</span>
-
-        {editing ? (
-          <div className="flex items-center gap-1 shrink-0">
-            <input
-              value={value}
-              onChange={(e) => { setValue(e.target.value); setInvalid(false) }}
-              onKeyDown={(e) => { if (e.key === 'Enter') handleSave(); if (e.key === 'Escape') setEditing(false) }}
-              inputMode={currencyInfo().decimals === 0 ? 'numeric' : 'decimal'}
-              autoFocus
-              aria-label={`Nuevo saldo de ${account.name}`}
-              aria-invalid={invalid || undefined}
-              className={`w-28 bg-bg-elevated border rounded-lg px-2 py-1.5 text-sm text-white outline-none ${invalid ? 'border-accent-red' : 'border-accent-indigo'}`}
-            />
-            <button type="button" onClick={handleSave} aria-label="Guardar saldo" className={`${iconButton} text-accent-green`}><Check size={15} aria-hidden="true" /></button>
-            <button type="button" onClick={() => { setEditing(false); setInvalid(false) }} aria-label="Cancelar" className={iconButton}><X size={15} aria-hidden="true" /></button>
-          </div>
-        ) : (
-          <div className="flex items-center shrink-0">
-            <span className={`text-sm font-semibold mr-1 ${account.balance >= 0 ? 'text-accent-cyan' : 'text-rose-400'}`}>
-              {formatCOP(account.balance)}
-            </span>
-            <button
-              type="button"
-              onClick={() => { setValue(toInputAmount(account.balance)); setEditing(true) }}
-              className={iconButton}
-              aria-label={`Actualizar saldo de ${account.name}`}
-            >
-              <RefreshCw size={13} aria-hidden="true" />
-            </button>
-            <button type="button" onClick={() => onEdit(account)} className={iconButton} aria-label={`Editar cuenta ${account.name}`}>
-              <Pencil size={13} aria-hidden="true" />
-            </button>
-            <button type="button" onClick={() => onDelete(account)} className={`${iconButton} hover:text-rose-400`} aria-label={`Eliminar cuenta ${account.name}`}>
-              <Trash2 size={13} aria-hidden="true" />
-            </button>
-          </div>
+    <li className="glass rounded-2xl pl-4 pr-2 pt-4 pb-2 min-w-0">
+      <div className="flex items-center gap-4 min-w-0 pr-2">
+        <span className="shrink-0 w-3 h-3 rounded-full" style={{ backgroundColor: account.color, boxShadow: `0 0 12px ${account.color}` }} aria-hidden="true" />
+        <span className="text-base text-gray-100 truncate flex-1 min-w-0">{account.name}</span>
+        {!editing && (
+          <span className={`text-base font-semibold shrink-0 ${account.balance >= 0 ? 'text-cyan-300' : 'text-rose-400'}`}>
+            {formatCOP(account.balance)}
+          </span>
         )}
       </div>
-      {invalid && <p role="alert" className="text-xs text-rose-400 pb-1.5">Monto inválido</p>}
+
+      {editing ? (
+        <div className="flex items-center gap-2 mt-2 pl-7">
+          <AmountInput
+            value={value}
+            onValueChange={(v) => { setValue(v); setInvalid(false) }}
+            onKeyDown={(e) => { if (e.key === 'Enter') handleSave(); if (e.key === 'Escape') setEditing(false) }}
+            autoFocus
+            aria-label={`Nuevo saldo de ${account.name}`}
+            aria-invalid={invalid || undefined}
+            className={`flex-1 min-w-0 h-12 bg-white/[0.06] border rounded-2xl px-4 text-base text-white outline-none ${invalid ? 'border-accent-red' : 'border-accent-indigo'}`}
+          />
+          <button type="button" onClick={handleSave} aria-label="Guardar saldo" className={`${iconButton} text-emerald-300`}><Check size={20} aria-hidden="true" /></button>
+          <button type="button" onClick={() => { setEditing(false); setInvalid(false) }} aria-label="Cancelar" className={iconButton}><X size={20} aria-hidden="true" /></button>
+        </div>
+      ) : (
+        <div className="flex items-center justify-end">
+          <button
+            type="button"
+            onClick={() => { setValue(toInputAmount(account.balance)); setEditing(true) }}
+            className={iconButton}
+            aria-label={`Actualizar saldo de ${account.name}`}
+          >
+            <RefreshCw size={16} aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => onEdit(account)} className={iconButton} aria-label={`Editar cuenta ${account.name}`}>
+            <Pencil size={16} aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => onDelete(account)} className={`${iconButton} hover:text-rose-400`} aria-label={`Eliminar cuenta ${account.name}`}>
+            <Trash2 size={16} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+      {invalid && <p role="alert" className="text-sm text-rose-400 pb-2 pl-7">Monto inválido</p>}
     </li>
   )
 }

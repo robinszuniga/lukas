@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Plus, ArrowLeft } from 'lucide-react'
+import { Plus, ArrowLeft, Target } from 'lucide-react'
 import { Header } from '@/components/layout/Header'
 import { GoalCard } from '@/components/goals/GoalCard'
 import { GoalForm } from '@/components/goals/GoalForm'
@@ -28,7 +28,7 @@ export function Metas() {
   })
 
   return (
-    <div className="px-4 pt-4">
+    <div className="px-4 pt-6">
       <Header
         title="Metas de ahorro"
         subtitle="Tus objetivos"
@@ -39,7 +39,7 @@ export function Metas() {
               type="button"
               onClick={() => setShowForm(true)}
               aria-label="Nueva meta"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white"
+              className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-[0_8px_24px_rgba(79,70,229,0.35)]"
             >
               <Plus size={18} aria-hidden="true" />
             </button>
@@ -52,11 +52,11 @@ export function Metas() {
 
       {loading ? (
         <div className="space-y-3" aria-hidden="true">
-          {[1, 2].map((i) => <div key={i} className="h-32 bg-bg-card border border-bg-border rounded-xl animate-pulse" />)}
+          {[1, 2].map((i) => <div key={i} className="h-32 glass rounded-2xl animate-pulse" />)}
         </div>
       ) : goals.length === 0 ? (
         <div className="text-center py-16 text-gray-400">
-          <p className="text-4xl mb-3" aria-hidden="true">🎯</p>
+          <Target className="mx-auto mb-4 text-indigo-200" size={40} strokeWidth={1.5} aria-hidden="true" />
           <p className="text-sm">Crea una meta de ahorro con el botón +</p>
         </div>
       ) : (

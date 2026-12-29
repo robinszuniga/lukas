@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { Check, X, Edit3 } from 'lucide-react'
 import { formatCOP } from '@/lib/currency'
-import { CATEGORIES, CATEGORY_ICONS } from '@/types'
+import { CATEGORIES } from '@/types'
 import type { ParsedTransaction } from '@/types'
 import { PaymentMethodField } from '@/components/ui/PaymentMethodField'
 
@@ -14,14 +14,14 @@ interface Props {
 }
 
 const fieldClass =
-  'w-full min-w-0 bg-bg-card border border-bg-field rounded-lg px-2 py-2 text-sm text-white placeholder-gray-450 outline-none focus:border-accent-indigo'
+  'w-full min-w-0 h-12 bg-white/[0.06] border border-bg-field rounded-2xl px-3 text-sm text-white placeholder-gray-450 outline-none focus:border-accent-indigo'
 
 export function ConfirmTransaction({ data, onConfirm, onEdit, onCancel, loading }: Props) {
   const isIncome = data.type === 'income'
   const id = useId()
 
   return (
-    <div role="group" aria-label={`Movimiento por confirmar: ${data.description}`} className="bg-bg-elevated border border-bg-border rounded-xl p-4 mt-2">
+    <div role="group" aria-label={`Movimiento por confirmar: ${data.description}`} className="bg-white/[0.06] border border-bg-border rounded-xl p-4 mt-2">
       <p className="text-xs text-gray-400 mb-3 flex items-center gap-1">
         <Edit3 size={10} aria-hidden="true" /> Revisa antes de guardar
       </p>
@@ -44,7 +44,7 @@ export function ConfirmTransaction({ data, onConfirm, onEdit, onCancel, loading 
           <label htmlFor={`${id}-cat`} className="text-xs text-gray-400 block mb-1">Categoría</label>
           <select id={`${id}-cat`} value={data.category} onChange={(e) => onEdit('category', e.target.value as ParsedTransaction['category'])} className={fieldClass}>
             {CATEGORIES.map((c) => (
-              <option key={c} value={c}>{CATEGORY_ICONS[c]} {c}</option>
+              <option key={c} value={c}>{c}</option>
             ))}
           </select>
         </div>
@@ -71,7 +71,7 @@ export function ConfirmTransaction({ data, onConfirm, onEdit, onCancel, loading 
           type="button"
           onClick={onConfirm}
           disabled={loading}
-          className="flex-1 flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium py-2.5 rounded-lg transition-colors disabled:opacity-60"
+          className="flex-1 flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium py-3 rounded-lg transition-colors disabled:opacity-60"
         >
           <Check size={14} aria-hidden="true" />
           {loading ? 'Guardando…' : 'Confirmar'}
@@ -80,7 +80,7 @@ export function ConfirmTransaction({ data, onConfirm, onEdit, onCancel, loading 
           type="button"
           onClick={onCancel}
           aria-label="Descartar este movimiento"
-          className="w-11 inline-flex items-center justify-center bg-bg-card border border-bg-field text-gray-400 hover:text-white rounded-lg transition-colors"
+          className="w-12 h-12 shrink-0 inline-flex items-center justify-center bg-white/[0.06] border border-bg-field text-gray-300 hover:text-white rounded-2xl transition-colors"
         >
           <X size={14} aria-hidden="true" />
         </button>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus, ClipboardList, Handshake, Repeat } from 'lucide-react'
 import { Header } from '@/components/layout/Header'
 import { InstallmentCard } from '@/components/installments/InstallmentCard'
 import { InstallmentForm } from '@/components/installments/InstallmentForm'
@@ -147,7 +147,7 @@ export function Pagos() {
   )
 
   return (
-    <div className="px-4 pt-4">
+    <div className="px-4 pt-6">
       <Header
         title={TITLES[tab][0]}
         subtitle={TITLES[tab][1]}
@@ -157,7 +157,7 @@ export function Pagos() {
             type="button"
             onClick={() => setShowForm(true)}
             aria-label={TITLES[tab][2]}
-            className="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm px-3 py-2 rounded-lg transition-colors"
+            className="inline-flex items-center justify-center gap-2 h-12 min-w-12 px-3 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-2xl shadow-[0_8px_24px_rgba(79,70,229,0.35)] transition-colors"
           >
             <Plus size={16} aria-hidden="true" />
             <span className="hidden sm:inline">{TITLES[tab][2]}</span>
@@ -165,14 +165,14 @@ export function Pagos() {
         }
       />
 
-      <div role="group" aria-label="Tipo de pago" className="flex gap-1 mb-4 bg-bg-card border border-bg-border rounded-xl p-1 w-fit max-w-full">
+      <div role="group" aria-label="Tipo de pago" className="flex gap-1 mb-4 glass rounded-2xl p-1 w-fit max-w-full">
         <button type="button" aria-pressed={tab === 'installments'} onClick={() => setTab('installments')} className={tabClass(tab === 'installments')}>
           Cuotas
         </button>
         <button type="button" aria-pressed={tab === 'debts'} onClick={() => setTab('debts')} className={tabClass(tab === 'debts')}>
           Deudas
           {pendingDebts.length > 0 && (
-            <span className="ml-1.5 text-xs bg-bg-elevated text-gray-200 px-1.5 py-0.5 rounded-full">
+            <span className="ml-2 text-xs bg-white/[0.06] text-gray-200 px-2 py-1 rounded-full">
               {pendingDebts.length}<span className="sr-only"> pendientes</span>
             </span>
           )}
@@ -180,7 +180,7 @@ export function Pagos() {
         <button type="button" aria-pressed={tab === 'recurring'} onClick={() => setTab('recurring')} className={tabClass(tab === 'recurring')}>
           Fijos
           {pendingRecurring.length > 0 && (
-            <span className="ml-1.5 text-xs bg-accent-yellow/20 text-accent-yellow px-1.5 py-0.5 rounded-full">
+            <span className="ml-2 text-xs bg-accent-yellow/20 text-accent-yellow px-2 py-1 rounded-full">
               {pendingRecurring.length}<span className="sr-only"> pendientes este mes</span>
             </span>
           )}
@@ -198,13 +198,13 @@ export function Pagos() {
 
           {loading ? (
             <div className="space-y-4" aria-hidden="true">
-              {[1, 2].map((i) => <div key={i} className="h-40 bg-bg-card border border-bg-border rounded-xl animate-pulse" />)}
+              {[1, 2].map((i) => <div key={i} className="h-40 glass rounded-2xl animate-pulse" />)}
             </div>
           ) : (
             <>
               {installments.length === 0 && (
                 <div className="text-center py-16 text-gray-400">
-                  <p className="text-4xl mb-3" aria-hidden="true">📋</p>
+                  <ClipboardList className="mx-auto mb-4 text-indigo-200" size={40} strokeWidth={1.5} aria-hidden="true" />
                   <p className="text-sm">Sin cuotas registradas</p>
                 </div>
               )}
@@ -232,11 +232,11 @@ export function Pagos() {
 
           {debtsLoading ? (
             <div className="space-y-2" aria-hidden="true">
-              {[1, 2, 3].map((i) => <div key={i} className="h-20 bg-bg-card border border-bg-border rounded-xl animate-pulse" />)}
+              {[1, 2, 3].map((i) => <div key={i} className="h-20 glass rounded-2xl animate-pulse" />)}
             </div>
           ) : debts.length === 0 ? (
             <div className="text-center py-16 text-gray-400">
-              <p className="text-4xl mb-3" aria-hidden="true">🤝</p>
+              <Handshake className="mx-auto mb-4 text-indigo-200" size={40} strokeWidth={1.5} aria-hidden="true" />
               <p className="text-sm">Anota lo que te deben y lo que debes</p>
             </div>
           ) : (
@@ -267,11 +267,11 @@ export function Pagos() {
 
           {recLoading ? (
             <div className="space-y-2" aria-hidden="true">
-              {[1, 2, 3].map((i) => <div key={i} className="h-20 bg-bg-card border border-bg-border rounded-xl animate-pulse" />)}
+              {[1, 2, 3].map((i) => <div key={i} className="h-20 glass rounded-2xl animate-pulse" />)}
             </div>
           ) : recurring.length === 0 ? (
             <div className="text-center py-16 text-gray-400">
-              <p className="text-4xl mb-3" aria-hidden="true">🔁</p>
+              <Repeat className="mx-auto mb-4 text-indigo-200" size={40} strokeWidth={1.5} aria-hidden="true" />
               <p className="text-sm">Registra tus pagos fijos del mes</p>
               <p className="text-xs mt-1">Arriendo, gym, Netflix, plan del celular…</p>
             </div>

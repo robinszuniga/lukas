@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { amountErrorMessage, currencyInfo, formatMoney, parseMoney, roundMoney, toInputAmount } from '@/lib/money'
+import { amountErrorMessage, formatMoney, parseMoney, roundMoney, toInputAmount } from '@/lib/money'
 import { today } from '@/lib/dates'
 import type { Installment } from '@/types'
 import { Modal } from '@/components/ui/Modal'
 import { Field, FormError } from '@/components/ui/Field'
 import { inputClass, primaryButton, secondaryButton } from '@/components/ui/styles'
+import { AmountInput } from '@/components/ui/AmountInput'
 
 type InstallmentData = Omit<Installment, 'id' | 'created_at'>
 
@@ -72,7 +73,6 @@ export function InstallmentForm({ initial, onSave, onClose }: Props) {
     }
   }
 
-  const mode = currencyInfo().decimals === 0 ? 'numeric' : 'decimal'
   const monthlyValue = parseMoney(monthlyOverride)
 
   return (
@@ -92,7 +92,7 @@ export function InstallmentForm({ initial, onSave, onClose }: Props) {
         </Field>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Monto total" error={errors.total}>
-            {(c) => <input {...c} value={totalAmount} onChange={(e) => updateTotal(e.target.value)} placeholder="450000" inputMode={mode} autoComplete="off" className={inputClass} required />}
+            {(c) => <AmountInput {...c} value={totalAmount} onValueChange={updateTotal} placeholder="450000" className={inputClass} required />}
           </Field>
           <Field label="Número de cuotas" error={errors.months}>
             {(c) => <input {...c} type="number" value={totalMonths} onChange={(e) => updateMonths(e.target.value)} min={1} max={600} className={inputClass} required />}
@@ -106,13 +106,11 @@ export function InstallmentForm({ initial, onSave, onClose }: Props) {
           error={errors.monthly}
         >
           {(c) => (
-            <input
+            <AmountInput
               {...c}
               value={monthlyOverride}
-              onChange={(e) => { setMonthlyOverride(e.target.value); setMonthlyManual(true) }}
+              onValueChange={(v) => { setMonthlyOverride(v); setMonthlyManual(true) }}
               placeholder={calculated > 0 ? toInputAmount(calculated) : '0'}
-              inputMode={mode}
-              autoComplete="off"
               className={inputClass}
             />
           )}

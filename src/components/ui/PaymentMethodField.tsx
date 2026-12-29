@@ -18,8 +18,8 @@ interface Props {
 
 const CASH = 'Efectivo'
 const chip = (active: boolean) =>
-  `px-3 py-2 rounded-full text-xs border transition-colors ${
-    active ? 'bg-accent-cyan/15 border-accent-cyan text-accent-cyan' : 'bg-bg-card border-bg-border text-gray-400'
+  `h-10 px-4 rounded-full text-sm border transition-colors ${
+    active ? 'bg-accent-cyan/15 border-accent-cyan text-accent-cyan' : 'bg-white/[0.05] border-white/[0.12] text-gray-300'
   }`
 
 /**
@@ -54,7 +54,7 @@ export function PaymentMethodField({ value, onChange, label = 'Método de pago (
 
   return (
     <div>
-      <p id={`${id}-label`} className={labelClassName ?? 'text-xs text-gray-400 mb-1'}>{label}</p>
+      <p id={`${id}-label`} className={labelClassName ?? 'text-sm text-gray-300 mb-2'}>{label}</p>
       <div role="group" aria-labelledby={`${id}-label`} aria-describedby={`${id}-saldo`} className="flex flex-wrap gap-2">
         {options.map((o) => {
           const active = !showOther && selected === o
@@ -100,12 +100,12 @@ export function PaymentMethodField({ value, onChange, label = 'Método de pago (
 
       <div id={`${id}-saldo`} aria-live="polite">
         {targets.length > 0 ? (
-          <ul className="mt-1.5 space-y-0.5">
+          <ul className="mt-2 space-y-1">
             {targets.map((t) => {
               const account = t.target === 'account' ? accounts.find((a) => a.id === t.id) : undefined
               return (
-                <li key={`${t.target}-${t.id}`} className="flex items-center gap-1.5 text-xs text-gray-400">
-                  <Wallet size={12} className="shrink-0 text-accent-cyan" aria-hidden="true" />
+                <li key={`${t.target}-${t.id}`} className="flex items-center gap-2 text-sm text-gray-300">
+                  <Wallet size={16} className="shrink-0 text-accent-cyan" aria-hidden="true" />
                   {t.target === 'account'
                     ? `${income ? 'Entra a' : 'Sale de'} tu cuenta «${t.name}»${account ? ` · saldo ${formatMoney(account.balance)}` : ''}`
                     : `${income ? 'Abona a' : 'Va a'} la deuda de tu tarjeta «${t.name}»`}
@@ -114,8 +114,8 @@ export function PaymentMethodField({ value, onChange, label = 'Método de pago (
             })}
           </ul>
         ) : norm ? (
-          <p className="mt-1.5 flex items-start gap-1.5 text-xs text-accent-yellow">
-            <AlertTriangle size={12} className="shrink-0 mt-0.5" aria-hidden="true" />
+          <p className="mt-2 flex items-start gap-2 text-sm text-amber-300">
+            <AlertTriangle size={16} className="shrink-0 mt-1" aria-hidden="true" />
             <span>
               No tienes una cuenta ni tarjeta llamada «{value.trim()}»: no se moverá ningún saldo.
               {' '}Si quieres llevar su saldo, créala en Tarjetas → Cuentas con ese nombre.

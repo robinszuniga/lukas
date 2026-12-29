@@ -1,8 +1,11 @@
 import { useId, useState } from 'react'
 import { Check, CalendarDays } from 'lucide-react'
-import { CATEGORIES, CATEGORY_ICONS } from '@/types'
+import { CATEGORIES } from '@/types'
 import type { Category, TransactionType } from '@/types'
-import { amountErrorMessage, currencyInfo, currencySymbol, formatMoney, formatWhileTyping, parseMoney } from '@/lib/money'
+import { CategoryIcon } from '@/components/ui/CategoryIcon'
+import { inputClass } from '@/components/ui/styles'
+import { AmountInput } from '@/components/ui/AmountInput'
+import { amountErrorMessage, currencyInfo, currencySymbol, formatMoney, parseMoney } from '@/lib/money'
 import { today } from '@/lib/dates'
 import { storageGet, storageSet } from '@/lib/storage'
 import { useFeedback } from '@/components/ui/Feedback'
@@ -74,12 +77,12 @@ export function QuickAdd() {
 
   return (
     <form onSubmit={handleSave} noValidate className="space-y-4" aria-label="Registro rápido">
-      <div role="group" aria-label="Tipo de movimiento" className="grid grid-cols-2 bg-bg-card border border-bg-border rounded-xl p-1">
+      <div role="group" aria-label="Tipo de movimiento" className="grid grid-cols-2 glass rounded-2xl p-1">
         <button
           type="button"
           aria-pressed={!isIncome}
           onClick={() => setType('expense')}
-          className={`py-2 rounded-lg text-sm font-medium transition-colors ${!isIncome ? 'bg-accent-red/20 text-rose-400' : 'text-gray-400'}`}
+          className={`h-10 rounded-xl text-sm font-medium transition-colors ${!isIncome ? 'bg-accent-red/20 text-rose-300 ring-1 ring-inset ring-rose-400/40' : 'text-gray-400'}`}
         >
           Gasto
         </button>
@@ -87,35 +90,33 @@ export function QuickAdd() {
           type="button"
           aria-pressed={isIncome}
           onClick={() => setType('income')}
-          className={`py-2 rounded-lg text-sm font-medium transition-colors ${isIncome ? 'bg-accent-green/20 text-accent-green' : 'text-gray-400'}`}
+          className={`h-10 rounded-xl text-sm font-medium transition-colors ${isIncome ? 'bg-accent-green/20 text-emerald-300 ring-1 ring-inset ring-emerald-400/40' : 'text-gray-400'}`}
         >
           Ingreso
         </button>
       </div>
 
-      <div className="bg-bg-card border border-bg-border focus-within:border-accent-indigo rounded-2xl px-4 py-3 transition-colors">
-        <label htmlFor={`${id}-monto`} className="text-[11px] text-gray-400 uppercase tracking-wide">
+      <div className="glass-strong focus-within:border-accent-indigo rounded-3xl px-6 py-4 transition-colors">
+        <label htmlFor={`${id}-monto`} className="text-xs font-semibold text-gray-400 uppercase tracking-[0.08em]">
           Monto ({currency.code})
         </label>
-        <div className="flex items-baseline gap-1">
-          <span className={`text-2xl font-semibold ${isIncome ? 'text-accent-green' : 'text-white'}`} aria-hidden="true">{currencySymbol()}</span>
-          <input
+        <div className="flex items-baseline gap-2 mt-1">
+          <span className={`text-title font-semibold ${isIncome ? 'text-emerald-300' : 'text-white'}`} aria-hidden="true">{currencySymbol()}</span>
+          <AmountInput
             id={`${id}-monto`}
             value={amountText}
-            onChange={(e) => { setAmountText(formatWhileTyping(e.target.value)); setError(null) }}
-            inputMode={currency.decimals === 0 ? 'numeric' : 'decimal'}
+            onValueChange={(v) => { setAmountText(v); setError(null) }}
             placeholder="0"
-            autoComplete="off"
             aria-invalid={error && amount === null ? true : undefined}
             aria-describedby={error ? `${id}-error` : undefined}
-            className={`flex-1 bg-transparent text-3xl font-bold outline-none placeholder-gray-450 min-w-0 ${isIncome ? 'text-accent-green' : 'text-white'}`}
+            className={`flex-1 bg-transparent text-display font-bold tracking-tight outline-none placeholder-gray-450 min-w-0 ${isIncome ? 'text-emerald-300' : 'text-white'}`}
           />
         </div>
       </div>
 
       <div>
-        <p id={`${id}-cat`} className="text-[11px] text-gray-400 uppercase tracking-wide mb-2">Categoría</p>
-        <div role="group" aria-labelledby={`${id}-cat`} className="grid grid-cols-5 gap-2">
+        <p id={`${id}-cat`} className="text-xs font-semibold text-gray-400 uppercase tracking-[0.08em] mb-2">Categoría</p>
+        <div role="group" aria-labelledby={`${id}-cat`} className="grid grid-cols-4 gap-2">
           {CATEGORIES.map((c) => {
             const active = category === c
             return (
@@ -125,14 +126,14 @@ export function QuickAdd() {
                 aria-label={c}
                 aria-pressed={active}
                 onClick={() => { setCategory(c); setError(null) }}
-                className={`flex flex-col items-center gap-1 py-2 rounded-xl border text-[10px] leading-tight transition-colors min-w-0 ${
+                className={`flex flex-col items-center justify-center gap-1 h-16 rounded-2xl border text-xs leading-tight transition-colors min-w-0 ${
                   active
-                    ? 'bg-accent-indigo/20 border-accent-indigo text-white'
-                    : 'bg-bg-card border-bg-border text-gray-400 active:bg-bg-elevated'
+                    ? 'bg-indigo-500/20 border-indigo-400 text-white shadow-[0_0_16px_rgba(99,102,241,0.3)]'
+                    : 'bg-white/[0.05] border-white/[0.10] text-gray-300 active:bg-white/[0.08]'
                 }`}
               >
-                <span className="text-xl" aria-hidden="true">{CATEGORY_ICONS[c]}</span>
-                <span className="truncate w-full text-center px-0.5" aria-hidden="true">{c}</span>
+                <CategoryIcon category={c} size={20} className={active ? 'text-indigo-200' : 'text-gray-300'} />
+                <span className="truncate w-full text-center px-1" aria-hidden="true">{c}</span>
               </button>
             )
           })}
@@ -144,7 +145,7 @@ export function QuickAdd() {
         onChange={(v) => setMethod(v || null)}
         type={type}
         label={isIncome ? '¿A dónde llegó? (opcional)' : '¿Con qué pagaste? (opcional)'}
-        labelClassName="text-[11px] text-gray-400 uppercase tracking-wide mb-2"
+        labelClassName="text-xs font-semibold text-gray-400 uppercase tracking-[0.08em] mb-2"
       />
 
       <div className="flex gap-2">
@@ -154,7 +155,7 @@ export function QuickAdd() {
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Descripción (opcional)"
-          className="flex-1 min-w-0 bg-bg-card border border-bg-field focus:border-accent-indigo rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-450 outline-none"
+          className={`${inputClass} flex-1`}
         />
         <button
           type="button"
@@ -162,37 +163,39 @@ export function QuickAdd() {
           aria-expanded={showDate}
           aria-controls={`${id}-fecha-zona`}
           aria-label={date !== today() ? `Fecha del movimiento: ${date}. Cambiar` : 'Usar otra fecha'}
-          className={`w-11 shrink-0 inline-flex items-center justify-center rounded-xl border bg-bg-card ${date !== today() ? 'border-accent-yellow text-accent-yellow' : 'border-bg-field text-gray-400'}`}
+          className={`w-12 h-12 shrink-0 inline-flex items-center justify-center rounded-2xl border bg-white/[0.06] ${date !== today() ? 'border-amber-400 text-amber-300' : 'border-bg-field text-gray-300'}`}
         >
-          <CalendarDays size={18} aria-hidden="true" />
+          <CalendarDays size={20} aria-hidden="true" />
         </button>
       </div>
       <div id={`${id}-fecha-zona`}>
         {showDate && (
           <>
-            <label htmlFor={`${id}-fecha`} className="text-xs text-gray-400 mb-1 block">Fecha del movimiento</label>
+            <label htmlFor={`${id}-fecha`} className="text-sm text-gray-300 mb-2 block">Fecha del movimiento</label>
             <input
               id={`${id}-fecha`}
               type="date"
               value={date}
               max={today()}
               onChange={(e) => setDate(e.target.value || today())}
-              className="w-full bg-bg-card border border-bg-field rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-accent-indigo"
+              className={inputClass}
             />
           </>
         )}
       </div>
 
-      {error && <p id={`${id}-error`} role="alert" className="text-xs text-rose-400">{error}</p>}
+      {error && <p id={`${id}-error`} role="alert" className="text-sm text-rose-400">{error}</p>}
 
       <button
         type="submit"
         disabled={saving}
-        className={`w-full flex items-center justify-center gap-2 font-semibold py-3.5 rounded-2xl transition-colors disabled:opacity-60 ${
-          isIncome ? 'bg-accent-green text-black' : 'bg-indigo-600 text-white'
+        className={`w-full h-14 flex items-center justify-center gap-2 text-base font-semibold rounded-2xl transition-colors disabled:opacity-60 ${
+          isIncome
+            ? 'bg-emerald-400 text-black shadow-[0_8px_24px_rgba(52,211,153,0.30)]'
+            : 'bg-indigo-600 text-white shadow-[0_8px_24px_rgba(79,70,229,0.35)]'
         }`}
       >
-        <Check size={18} aria-hidden="true" />
+        <Check size={20} aria-hidden="true" />
         {saving ? 'Guardando…' : amount !== null ? `Guardar ${formatMoney(amount)}` : 'Guardar'}
       </button>
     </form>

@@ -26,10 +26,10 @@ export function Field({ label, hint, error, className, children }: Props) {
 
   return (
     <div className={className}>
-      <label htmlFor={id} className="text-xs text-gray-400 mb-1 block">{label}</label>
+      <label htmlFor={id} className="text-sm text-gray-300 mb-2 block">{label}</label>
       {children({ id, 'aria-describedby': describedBy, ...(error ? { 'aria-invalid': true as const } : {}) })}
-      {hint && <p id={hintId} className="text-xs text-gray-450 mt-1">{hint}</p>}
-      {error && <p id={errorId} role="alert" className="text-xs text-rose-400 mt-1">{error}</p>}
+      {hint && <p id={hintId} className="text-xs text-gray-400 mt-2">{hint}</p>}
+      {error && <p id={errorId} role="alert" className="text-xs text-rose-400 mt-2">{error}</p>}
     </div>
   )
 }
@@ -38,7 +38,7 @@ export function Field({ label, hint, error, className, children }: Props) {
 export function FormError({ message }: { message: string | null | undefined }) {
   if (!message) return null
   return (
-    <p role="alert" className="text-xs text-rose-400 bg-accent-red/10 border border-accent-red/30 rounded-lg px-3 py-2">
+    <p role="alert" className="text-sm text-rose-300 bg-accent-red/10 border border-accent-red/30 rounded-2xl px-4 py-2">
       {message}
     </p>
   )

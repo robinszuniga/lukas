@@ -1,13 +1,13 @@
 import { useSyncExternalStore } from 'react'
-import { getNotificationsOn, getPrefs, prefsVersion, subscribePrefs, type Preferences } from '@/lib/prefs'
+import { getGlassOn, getNotificationsOn, getPrefs, prefsVersion, subscribePrefs, type Preferences } from '@/lib/prefs'
 
 let cachedVersion = -1
-let cached: Preferences & { notificationsOn: boolean }
+let cached: Preferences & { notificationsOn: boolean; glassOn: boolean }
 
 function snapshot() {
   const v = prefsVersion()
   if (v !== cachedVersion) {
-    cached = { ...getPrefs(), notificationsOn: getNotificationsOn() }
+    cached = { ...getPrefs(), notificationsOn: getNotificationsOn(), glassOn: getGlassOn() }
     cachedVersion = v
   }
   return cached

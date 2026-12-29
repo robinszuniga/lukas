@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Budget, Debt, Installment, Recurring, ReminderSetting } from '@/types'
-import { addDays, addMonths, currentMonth, daysInMonth, daysUntil, previousMonth, today, toISODate } from './dates'
+import { addDays, addMonths, currentMonth, daysInMonth, daysUntil, previousMonth, today, toISODate, todayLabel } from './dates'
 import { buildBudgetLines, budgetState, budgetTotals } from './budgets'
 import { compareTotals, projectBalance } from './insights'
 import { activeReminders, collectDueItems, dueLabel, isSnoozed, nextRecurringDue } from './reminders'
@@ -38,6 +38,11 @@ describe('fechas en hora local', () => {
     expect(daysUntil('2026-10-04', now)).toBe(0)
     expect(daysUntil('2026-10-07', now)).toBe(3)
     expect(daysUntil('2026-09-22', now)).toBe(-12)
+  })
+
+  it('dice el día de hoy en palabras para el encabezado', () => {
+    expect(todayLabel(new Date(2026, 11, 29, 9, 0))).toBe('Martes 29 de diciembre')
+    expect(todayLabel(new Date(2027, 0, 1, 23, 0))).toBe('Viernes 1 de enero')
   })
 
   it('días hasta el próximo pago', () => {

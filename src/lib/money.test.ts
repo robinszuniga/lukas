@@ -104,12 +104,15 @@ describe('cambio de moneda', () => {
 })
 
 describe('campos y exportación', () => {
-  it('precarga montos como número simple', () => {
-    expect(toInputAmount(654321)).toBe('654321')
+  it('precarga montos con puntos de miles (sin centavos) o como número simple (con centavos)', () => {
+    expect(toInputAmount(654321)).toBe('654.321')
+    expect(toInputAmount(32000)).toBe('32.000')
+    expect(toInputAmount(500)).toBe('500')
     expect(toInputAmount(12.5, 'USD')).toBe('12.50')
     expect(toInputAmount(null)).toBe('')
     // Lo precargado se puede volver a leer igual
     expect(parseMoney(toInputAmount(654321))).toBe(654321)
+    expect(parseMoney(toInputAmount(1234567))).toBe(1234567)
     expect(parseMoney(toInputAmount(12.5, 'USD'), 'USD')).toBe(12.5)
   })
 

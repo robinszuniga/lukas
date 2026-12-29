@@ -53,7 +53,19 @@ Los datos viven solo en el dispositivo: no hay cuentas, servidores ni sincroniza
 
 - Los importes se guardan como números simples, sin moneda. La preferencia de moneda (COP por defecto, más USD, EUR, MXN, PEN, CLP, ARS) cambia símbolo, separadores y si se aceptan centavos; **no convierte ni altera** lo guardado.
 - Al escribir se aceptan miles con punto o coma en grupos de tres (`12.000`, `1,234,567`). En monedas sin centavos se rechaza `12,5` o `12.5` (antes se leían como 125). Se rechazan negativos, letras y cero.
+- Todos los campos de monto (`AmountInput`) ponen los puntos de miles mientras se escribe (`32000` → `32.000`), sin mover el cursor aunque se escriba en medio del número, y al editar muestran el monto guardado igual (`50.000`). En monedas con centavos se deja el número como se escribe.
 - El CSV del historial exporta el monto plano (punto decimal, sin miles) y una columna «Moneda».
+
+### Diseño
+
+- **Jerarquía visual**: en Hoy lo único grande y con brillo es el saldo libre; debajo, lo que falta pagar con su botón a mano; lo demás va en tarjetas iguales.
+- **Escala tipográfica** (1,25 redondeada): 12/16, 14/20, 16/24, 20/28, 32/40 y 48/56 (`text-xs`, `text-sm`, `text-base`, `text-xl`, `text-title`, `text-display`). Títulos en Space Grotesk, texto y montos en Inter con cifras del mismo ancho. Las fuentes van incluidas en la app (solo el juego latino, unos 70 KB), así funcionan sin internet.
+- **Cuadrícula de 8 puntos**: espacios, alturas y radios en múltiplos de 8 (4 solo para detalles finos). Botones y zonas táctiles de 48 px.
+- **Vidrio en capas** (`src/index.css`): `.glass` tarjetas, `.glass-strong` el saldo libre, `.glass-bar` y `.glass-sheet` barra de abajo, ventanas y avisos. Solo estas últimas desenfocan lo que pasa por detrás; las tarjetas son translúcidas sin desenfoque (detrás solo hay luz suave), para no gastar batería.
+- **Luz ambiental**: manchas índigo, cian y violeta fijas detrás del contenido, nunca encima del texto. Contraste medido sobre la app: todo el texto ≥ 4,5:1.
+- **Imagen a pantalla completa** en la bienvenida (`src/assets/bienvenida.webp`, una aurora abstracta generada). Para usar otra foto basta reemplazar ese archivo.
+- **Sin vidrio**: Ajustes → Apariencia → «Efecto vidrio» lo apaga en ese dispositivo y todo queda con fondos sólidos. También se usan fondos sólidos si el sistema pide menos transparencia o el navegador no desenfoca.
+- Iconos de línea (lucide) en lugar de emojis para categorías, pendientes y pantallas vacías. Los emojis de las metas los elige la persona y se mantienen.
 
 ### Modo «Con IA» y privacidad
 
@@ -101,4 +113,4 @@ npm run build
 
 - `src/lib/` lógica pura (`money`, `dates`, `budgets`, `insights`, `reminders`, `backupFormat`, `prefs`) y `src/lib/db/` (esquema, servicio SQL, arranque en navegador).
 - `src/hooks/` lectura de datos; todas las pantallas se refrescan solas cuando la base cambia.
-- `src/components/ui/` piezas compartidas y accesibles: `Field` (etiquetas asociadas), `Modal` (foco y Escape), `Feedback` (confirmaciones y avisos con «Deshacer»), `Switch`.
+- `src/components/ui/` piezas compartidas y accesibles: `Field` (etiquetas asociadas), `Modal` (foco y Escape), `Feedback` (confirmaciones y avisos con «Deshacer»), `Switch`, `AmountInput` (montos con puntos de miles), `CategoryIcon` (iconos por categoría) y `styles.ts` (clases de botones, campos y tarjetas).

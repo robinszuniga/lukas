@@ -14,7 +14,7 @@ interface Props {
 }
 
 const controlClass =
-  'w-full min-w-0 bg-bg-card border border-bg-field text-sm text-gray-200 rounded-lg px-3 py-2 outline-none focus:border-accent-indigo transition-colors'
+  'w-full min-w-0 h-12 bg-white/[0.06] border border-bg-field text-sm text-gray-200 rounded-2xl px-4 outline-none focus:border-accent-indigo transition-colors'
 
 /**
  * Filtros del historial. En pantallas angostas se acomodan en filas (2 columnas +

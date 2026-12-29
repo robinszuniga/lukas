@@ -84,7 +84,7 @@ function AppInner() {
 
   return (
     <div
-      className="min-h-[100dvh] bg-bg-base"
+      className="min-h-[100dvh]"
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
     >
       <a

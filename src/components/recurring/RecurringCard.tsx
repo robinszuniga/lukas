@@ -1,8 +1,8 @@
 import { Trash2, CheckCircle2, CalendarDays, Pencil, Undo2 } from 'lucide-react'
 import { formatCOP } from '@/lib/currency'
 import { currentMonth } from '@/lib/dates'
-import { CATEGORY_ICONS } from '@/types'
-import type { Recurring, Category, PaymentLogEntry } from '@/types'
+import { CategoryIcon, IconTile } from '@/components/ui/CategoryIcon'
+import type { Recurring, PaymentLogEntry } from '@/types'
 import { ReminderButton, type ReminderState } from '@/components/reminders/ReminderDialog'
 import { iconButton } from '@/components/ui/styles'
 
@@ -28,17 +28,15 @@ export function RecurringCard({ item, lastPayment, reminder, onPost, onUndo, onE
   return (
     <article
       aria-label={`Pago fijo ${item.name}`}
-      className={`bg-bg-card border rounded-xl px-4 pt-3 pb-1.5 ${isDue ? 'border-accent-yellow/40' : 'border-bg-border'}`}
+      className={`glass rounded-2xl px-4 pt-3 pb-2 ${isDue ? 'border-accent-yellow/40' : 'border-bg-border'}`}
     >
-      <div className="flex items-center gap-3 min-w-0">
-        <div className="shrink-0 w-9 h-9 rounded-lg bg-bg-elevated flex items-center justify-center text-base" aria-hidden="true">
-          {CATEGORY_ICONS[item.category as Category] ?? '📦'}
-        </div>
+      <div className="flex items-center gap-4 min-w-0">
+        <IconTile><CategoryIcon category={item.category} /></IconTile>
 
         <div className="flex-1 min-w-0">
-          <h3 className="text-sm text-gray-100 truncate">{item.name}</h3>
-          <p className="text-xs text-gray-400 flex items-center gap-1 min-w-0">
-            <CalendarDays size={10} className="shrink-0" aria-hidden="true" />
+          <h3 className="text-base font-semibold text-gray-100 truncate">{item.name}</h3>
+          <p className="text-sm text-gray-400 flex items-center gap-1 min-w-0">
+            <CalendarDays size={12} className="shrink-0" aria-hidden="true" />
             <span className="truncate">
               Cada día {item.day}
               {item.payment_method ? ` · ${item.payment_method}` : ''}
@@ -46,7 +44,7 @@ export function RecurringCard({ item, lastPayment, reminder, onPost, onUndo, onE
           </p>
         </div>
 
-        <span className="shrink-0 text-sm font-semibold text-gray-100">{formatCOP(item.amount)}</span>
+        <span className="shrink-0 text-base font-semibold text-gray-100">{formatCOP(item.amount)}</span>
       </div>
 
       <div className="flex items-center justify-between gap-2 mt-1">
@@ -60,9 +58,9 @@ export function RecurringCard({ item, lastPayment, reminder, onPost, onUndo, onE
                 type="button"
                 onClick={() => onUndo(item)}
                 aria-label={`Deshacer el pago de ${item.name}`}
-                className="inline-flex items-center gap-1 text-xs text-accent-cyan py-2"
+                className="inline-flex items-center gap-1 min-h-12 text-sm text-accent-cyan"
               >
-                <Undo2 size={12} aria-hidden="true" /> Deshacer
+                <Undo2 size={16} aria-hidden="true" /> Deshacer
               </button>
             )}
           </div>
@@ -71,23 +69,23 @@ export function RecurringCard({ item, lastPayment, reminder, onPost, onUndo, onE
             type="button"
             onClick={() => onPost(item)}
             aria-label={`Pagar ${item.name}`}
-            className={`text-xs font-medium px-3 py-2 rounded-lg border transition-colors ${
+            className={`h-12 text-sm font-semibold px-4 rounded-2xl border transition-colors whitespace-nowrap min-w-0 ${
               isDue
-                ? 'bg-accent-yellow/10 border-accent-yellow/40 text-accent-yellow hover:bg-accent-yellow/20'
-                : 'bg-accent-green/10 border-accent-green/40 text-accent-green hover:bg-accent-green/20'
+                ? 'bg-amber-400/15 border-amber-400/40 text-amber-300 hover:bg-amber-400/25'
+                : 'bg-emerald-400/15 border-emerald-400/40 text-emerald-300 hover:bg-emerald-400/25'
             }`}
           >
-            {isDue ? 'Pagar (pendiente)' : 'Pagar'}
+            {isDue ? 'Pagar ya' : 'Pagar'}
           </button>
         )}
 
         <div className="flex items-center shrink-0">
           <ReminderButton name={item.name} state={reminder} onClick={() => onReminder(item)} />
           <button type="button" onClick={() => onEdit(item)} className={iconButton} aria-label={`Editar pago fijo ${item.name}`}>
-            <Pencil size={14} aria-hidden="true" />
+            <Pencil size={16} aria-hidden="true" />
           </button>
           <button type="button" onClick={() => onDelete(item)} className={`${iconButton} hover:text-rose-400`} aria-label={`Eliminar pago fijo ${item.name}`}>
-            <Trash2 size={14} aria-hidden="true" />
+            <Trash2 size={16} aria-hidden="true" />
           </button>
         </div>
       </div>

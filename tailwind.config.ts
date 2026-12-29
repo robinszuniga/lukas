@@ -7,10 +7,13 @@ export default {
     extend: {
       colors: {
         bg: {
-          base: '#0f0f13',
-          card: '#1a1a24',
-          elevated: '#22222f',
-          border: '#2a2a3a',
+          // Noche profunda: sobre ella va la luz ambiental (index.css)
+          base: '#07080d',
+          // Superficies sólidas (campos, respaldo cuando no hay vidrio)
+          card: '#141623',
+          elevated: '#1c1f2e',
+          // Separadores sobre vidrio
+          border: '#ffffff17',
           // Borde de campos de formulario: contraste 3:1 sobre las tarjetas
           field: '#646b7a',
         },
@@ -27,7 +30,14 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['"Inter Variable"', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['"Space Grotesk Variable"', '"Inter Variable"', 'system-ui', 'sans-serif'],
+      },
+      // Escala tipográfica (1,25 redondeada): 12/16 · 14/20 · 16/24 · 20/28 · 32/40 · 48/56.
+      // Los primeros cuatro son text-xs, text-sm, text-base y text-xl de Tailwind.
+      fontSize: {
+        title: ['2rem', { lineHeight: '2.5rem' }],
+        display: ['3rem', { lineHeight: '3.5rem' }],
       },
       spacing: {
         'safe-top': 'env(safe-area-inset-top, 0px)',

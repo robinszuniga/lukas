@@ -76,6 +76,12 @@ export function daysUntilBilling(billingDay: number): number {
   return Math.ceil((target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
 }
 
+/** Día de hoy en palabras para el encabezado: "Martes 29 de diciembre" */
+export function todayLabel(now: Date = new Date()): string {
+  const text = now.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '')
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
 export function formatDate(dateStr: string): string {
   return parseISODate(dateStr).toLocaleDateString('es-CO', {
     day: 'numeric',

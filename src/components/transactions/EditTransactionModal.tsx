@@ -10,6 +10,7 @@ import { Modal } from '@/components/ui/Modal'
 import { Field, FormError } from '@/components/ui/Field'
 import { PaymentMethodField } from '@/components/ui/PaymentMethodField'
 import { inputClass, primaryButton, secondaryButton } from '@/components/ui/styles'
+import { AmountInput } from '@/components/ui/AmountInput'
 
 export interface SaveOptions {
   /** Corregir también los saldos de cuentas y tarjetas */
@@ -113,7 +114,7 @@ export function TransactionModal({ transaction: tx, onSave, onClose }: Props) {
           <p className="text-sm text-gray-200">
             Cambiaste el monto, el tipo o el método de pago. Para que tus saldos queden bien:
           </p>
-          <ul className="bg-bg-elevated border border-bg-border rounded-xl px-4 py-3 space-y-1.5">
+          <ul className="bg-white/[0.06] border border-bg-border rounded-xl px-4 py-3 space-y-2">
             {plan.moves.map((m) => (
               <li key={`${m.target}-${m.target_id}`} className="text-sm text-white">{describeMove(m)}</li>
             ))}
@@ -159,7 +160,7 @@ export function TransactionModal({ transaction: tx, onSave, onClose }: Props) {
                   ? t === 'expense'
                     ? 'bg-accent-red/20 border-accent-red/60 text-rose-400'
                     : 'bg-accent-green/20 border-accent-green/60 text-accent-green'
-                  : 'bg-bg-elevated border-bg-field text-gray-400 hover:text-gray-200'
+                  : 'bg-white/[0.06] border-bg-field text-gray-400 hover:text-gray-200'
               }`}
             >
               <span aria-hidden="true">{t === 'expense' ? '↓ ' : '↑ '}</span>
@@ -170,13 +171,11 @@ export function TransactionModal({ transaction: tx, onSave, onClose }: Props) {
 
         <Field label="Monto" error={amountError}>
           {(control) => (
-            <input
+            <AmountInput
               {...control}
               value={amount}
-              onChange={(e) => { setAmount(e.target.value); setAmountError(null) }}
+              onValueChange={(v) => { setAmount(v); setAmountError(null) }}
               placeholder={decimals === 0 ? '45000' : '45.50'}
-              inputMode={decimals === 0 ? 'numeric' : 'decimal'}
-              autoComplete="off"
               required
               data-autofocus={isEdit ? undefined : true}
               className={inputClass}

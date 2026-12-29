@@ -2,10 +2,10 @@ import { AlertTriangle, AlertCircle } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { formatCOP } from '@/lib/currency'
 import { budgetStateLabel, type BudgetLine } from '@/lib/budgets'
-import { CATEGORY_ICONS } from '@/types'
+import { CategoryIcon } from '@/components/ui/CategoryIcon'
 
-const BAR_COLOR = { ok: 'bg-accent-green', near: 'bg-accent-yellow', over: 'bg-accent-red' } as const
-const TEXT_COLOR = { ok: 'text-gray-400', near: 'text-accent-yellow', over: 'text-rose-400' } as const
+const BAR_COLOR = { ok: 'bg-gradient-to-r from-indigo-400 to-cyan-300', near: 'bg-amber-400', over: 'bg-rose-400' } as const
+const TEXT_COLOR = { ok: 'text-gray-400', near: 'text-amber-300', over: 'text-rose-400' } as const
 
 interface Props {
   line: BudgetLine
@@ -24,17 +24,31 @@ export function BudgetBar({ line, compact, actions }: Props) {
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-2 mb-1">
-        <p className={`${compact ? 'text-sm' : 'text-sm font-medium'} text-gray-100 truncate min-w-0`}>
-          <span aria-hidden="true">{CATEGORY_ICONS[line.category] ?? '📦'} </span>{line.category}
-        </p>
-        <div className="flex items-center shrink-0">
-          <p className="text-xs text-gray-200">
+      {actions ? (
+        // Con botones: nombre y botones arriba, montos en su propia línea (si no, el nombre se corta)
+        <>
+          <div className="flex items-center justify-between gap-2 -mt-2 -mr-2">
+            <p className="text-base font-medium text-gray-100 truncate min-w-0 flex items-center gap-2">
+              <CategoryIcon category={line.category} size={16} className="text-indigo-200 shrink-0" />
+              <span className="truncate">{line.category}</span>
+            </p>
+            <div className="flex items-center shrink-0">{actions}</div>
+          </div>
+          <p className="text-sm text-gray-200 mb-2">
             {formatCOP(line.spent)} <span className="text-gray-400">de {formatCOP(line.limit)}</span>
           </p>
-          {actions}
+        </>
+      ) : (
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <p className={`${compact ? 'text-sm' : 'text-base font-medium'} text-gray-100 truncate min-w-0 flex items-center gap-2`}>
+            <CategoryIcon category={line.category} size={16} className="text-indigo-200 shrink-0" />
+            <span className="truncate">{line.category}</span>
+          </p>
+          <p className="text-sm text-gray-200 shrink-0">
+            {formatCOP(line.spent)} <span className="text-gray-400">de {formatCOP(line.limit)}</span>
+          </p>
         </div>
-      </div>
+      )}
 
       <div
         role="progressbar"
@@ -43,12 +57,12 @@ export function BudgetBar({ line, compact, actions }: Props) {
         aria-valuemax={100}
         aria-valuenow={Math.min(pct, 100)}
         aria-valuetext={`${pct}% usado. ${remainingText}. ${budgetStateLabel(line.state)}.`}
-        className="h-2 bg-bg-elevated rounded-full overflow-hidden"
+        className="h-2 bg-white/[0.08] rounded-full overflow-hidden"
       >
         <div className={`h-full rounded-full ${BAR_COLOR[line.state]}`} style={{ width: `${Math.min(pct, 100)}%` }} />
       </div>
 
-      <p className={`text-xs mt-1 flex items-center gap-1 ${TEXT_COLOR[line.state]}`}>
+      <p className={`text-xs mt-2 flex items-center gap-1 ${TEXT_COLOR[line.state]}`}>
         {line.state === 'over' && <AlertCircle size={12} className="shrink-0" aria-hidden="true" />}
         {line.state === 'near' && <AlertTriangle size={12} className="shrink-0" aria-hidden="true" />}
         <span>
