@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type InputHTMLAttributes } from 'react'
 import { currencyInfo, formatWhileTyping } from '@/lib/money'
+import { editAmount } from '@/lib/amountTyping'
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'inputMode' | 'type'> & {
   value: string
@@ -8,8 +9,8 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 
 
 /**
  * Campo de monto: pone los puntos de miles mientras se escribe (32000 → 32.000)
- * y deja el cursor donde estaba, aunque se escriba en medio del número.
- * En monedas con centavos solo limpia lo que no es número.
+ * y deja el cursor donde estaba, aunque se escriba o borre en medio del número.
+ * Lo pegado se muestra con formato solo si es un monto válido (ver editAmount).
  */
 export function AmountInput({ value, onValueChange, placeholder, ...rest }: Props) {
   const ref = useRef<HTMLInputElement>(null)
@@ -38,16 +39,18 @@ export function AmountInput({ value, onValueChange, placeholder, ...rest }: Prop
       inputMode={decimals === 0 ? 'numeric' : 'decimal'}
       onChange={(e) => {
         const el = e.target
-        const pos = el.selectionStart ?? el.value.length
-        // Cuántas cifras había antes del cursor: después de formatear queda tras esa misma cifra
-        const digitsBefore = el.value.slice(0, pos).replace(/[^\d]/g, '').length
-        const next = formatWhileTyping(el.value)
-        let i = 0
-        for (let seen = 0; i < next.length && seen < digitsBefore; i++) {
-          if (/\d/.test(next[i])) seen++
+        const inputType = (e.nativeEvent as InputEvent).inputType ?? ''
+        const pasted = inputType.startsWith('insertFrom') // pegar o soltar
+        const next = editAmount(el.value, el.selectionStart ?? el.value.length, pasted, undefined, inputType)
+        if (next.value === value) {
+          // El número no cambió (p. ej. se borró un punto de miles o se tecleó una letra):
+          // React no vuelve a dibujar, así que se corrige el campo aquí mismo sin mover el cursor al final
+          el.value = next.value
+          el.setSelectionRange(next.caret, next.caret)
+          return
         }
-        caret.current = i
-        onValueChange(next)
+        caret.current = next.caret
+        onValueChange(next.value)
       }}
     />
   )

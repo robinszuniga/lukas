@@ -19,7 +19,7 @@ export function Header({ title, subtitle, right, showMonth = true }: Props) {
       <div className="flex items-center gap-2 shrink-0">
         {right}
         {showMonth && (
-          <span className="glass h-8 inline-flex items-center px-3 text-xs text-gray-300 rounded-full capitalize whitespace-nowrap">
+          <span className="glass h-8 inline-flex items-center px-4 text-xs text-gray-300 rounded-full capitalize whitespace-nowrap">
             {monthLabel(currentMonth())}
           </span>
         )}

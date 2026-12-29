@@ -90,7 +90,7 @@ function AppInner() {
       <a
         href="#contenido"
         onClick={(e) => { e.preventDefault(); document.getElementById('contenido')?.focus() }}
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:bg-accent-indigo focus:text-white focus:px-3 focus:py-2 focus:rounded-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:bg-accent-indigo focus:text-white focus:px-4 focus:py-2 focus:rounded-lg"
       >
         Saltar al contenido
       </a>

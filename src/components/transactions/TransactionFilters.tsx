@@ -31,14 +31,14 @@ export function TransactionFilters({
     <form role="search" aria-label="Filtrar movimientos" onSubmit={(e) => e.preventDefault()} className="space-y-2 mb-4">
       <div className="relative">
         <label htmlFor={`${id}-buscar`} className="sr-only">Buscar por descripción, categoría o método de pago</label>
-        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-450 pointer-events-none" aria-hidden="true" />
+        <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-450 pointer-events-none" aria-hidden="true" />
         <input
           id={`${id}-buscar`}
           type="search"
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Buscar descripción o método de pago"
-          className={`${controlClass} pl-9 placeholder-gray-450`}
+          className={`${controlClass} pl-10 placeholder-gray-450`}
         />
       </div>
 

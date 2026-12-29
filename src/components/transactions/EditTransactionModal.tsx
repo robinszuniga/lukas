@@ -110,11 +110,11 @@ export function TransactionModal({ transaction: tx, onSave, onClose }: Props) {
           </div>
         }
       >
-        <div ref={askRef} tabIndex={-1} className="space-y-3 outline-none">
+        <div ref={askRef} tabIndex={-1} className="space-y-4 outline-none">
           <p className="text-sm text-gray-200">
             Cambiaste el monto, el tipo o el método de pago. Para que tus saldos queden bien:
           </p>
-          <ul className="bg-white/[0.06] border border-bg-border rounded-xl px-4 py-3 space-y-2">
+          <ul className="bg-white/[0.06] border border-bg-border rounded-xl px-4 py-4 space-y-2">
             {plan.moves.map((m) => (
               <li key={`${m.target}-${m.target_id}`} className="text-sm text-white">{describeMove(m)}</li>
             ))}
@@ -147,7 +147,7 @@ export function TransactionModal({ transaction: tx, onSave, onClose }: Props) {
         </>
       }
     >
-      <form id="transaction-form" ref={formRef} tabIndex={-1} onSubmit={handleSubmit} noValidate className="space-y-3 outline-none">
+      <form id="transaction-form" ref={formRef} tabIndex={-1} onSubmit={handleSubmit} noValidate className="space-y-4 outline-none">
         <div role="group" aria-label="Tipo de movimiento" className="grid grid-cols-2 gap-2">
           {(['expense', 'income'] as const).map((t) => (
             <button
@@ -155,7 +155,7 @@ export function TransactionModal({ transaction: tx, onSave, onClose }: Props) {
               type="button"
               aria-pressed={type === t}
               onClick={() => setType(t)}
-              className={`py-2 rounded-lg text-sm font-medium transition-colors border ${
+              className={`h-12 rounded-2xl text-sm font-medium transition-colors border ${
                 type === t
                   ? t === 'expense'
                     ? 'bg-accent-red/20 border-accent-red/60 text-rose-400'

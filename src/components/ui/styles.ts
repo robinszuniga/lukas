@@ -27,7 +27,7 @@ export const sectionTitleClass = 'font-display text-xl font-semibold text-white'
 
 /** Pestaña dentro de un grupo */
 export function tabClass(active: boolean): string {
-  return `shrink-0 h-10 px-4 rounded-xl text-sm font-medium transition-colors ${
+  return `shrink-0 h-12 px-4 rounded-xl text-sm font-medium transition-colors ${
     active ? 'bg-indigo-500/25 text-indigo-100 ring-1 ring-inset ring-indigo-400/40' : 'text-gray-400 hover:text-gray-200'
   }`
 }

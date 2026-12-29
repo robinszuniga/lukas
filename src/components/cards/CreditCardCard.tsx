@@ -56,7 +56,7 @@ export function CreditCardCard({ card, onDelete, onUpdate, onEdit }: Props) {
             <CardIcon size={20} strokeWidth={1.8} />
           </span>
           <div className="min-w-0">
-            <h3 className="font-display text-xl font-semibold text-white truncate">{card.bank_name}</h3>
+            <h3 className="text-base font-semibold text-white truncate">{card.bank_name}</h3>
             {card.last_four && <p className="text-sm text-gray-400"><span aria-hidden="true">•••• </span><span className="sr-only">terminada en </span>{card.last_four}</p>}
           </div>
         </div>

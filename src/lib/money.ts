@@ -172,14 +172,19 @@ export function amountErrorMessage(code?: string): string {
     : 'Monto inválido. Escribe un número, por ejemplo 45.50 o 1.234,50.'
 }
 
-/** Da formato de miles mientras se escribe (solo monedas sin centavos). */
+/**
+ * Da formato de miles mientras se escribe (solo monedas sin centavos).
+ * Un signo menos al inicio se conserva: así un saldo negativo no se vuelve
+ * positivo sin aviso (al guardar, parseMoney lo rechaza como antes).
+ */
 export function formatWhileTyping(raw: string, code?: string): string {
   const info = currencyInfo(code)
+  const sign = /^\s*-/.test(raw) ? '-' : ''
   if (info.decimals > 0) {
     // Con centavos no reformateamos: se deja lo que la persona escribe (dígitos y un separador)
-    return raw.replace(/[^\d.,]/g, '').slice(0, 18)
+    return sign + raw.replace(/[^\d.,]/g, '').slice(0, 18)
   }
   const digits = raw.replace(/[^0-9]/g, '').slice(0, 12)
-  if (!digits) return ''
-  return Number(digits).toLocaleString(info.locale)
+  if (!digits) return sign
+  return sign + Number(digits).toLocaleString(info.locale)
 }

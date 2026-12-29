@@ -18,7 +18,7 @@ interface Props {
 
 const CASH = 'Efectivo'
 const chip = (active: boolean) =>
-  `h-10 px-4 rounded-full text-sm border transition-colors ${
+  `h-12 px-4 rounded-full text-sm border transition-colors ${
     active ? 'bg-accent-cyan/15 border-accent-cyan text-accent-cyan' : 'bg-white/[0.05] border-white/[0.12] text-gray-300'
   }`
 

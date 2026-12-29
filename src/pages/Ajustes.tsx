@@ -212,8 +212,8 @@ export function Ajustes() {
       {/* ─── Días de pago ─── */}
       <section aria-labelledby="aj-pago" className={card}>
         <h2 id="aj-pago" className={sectionTitle}><CalendarClock size={20} className="text-indigo-300" aria-hidden="true" /> Días de pago</h2>
-        <p className="text-xs text-gray-400 mb-3">La pantalla Hoy te dice cuánto te queda hasta el siguiente.</p>
-        <div className="grid grid-cols-2 gap-3">
+        <p className="text-xs text-gray-400 mb-4">La pantalla Hoy te dice cuánto te queda hasta el siguiente.</p>
+        <div className="grid grid-cols-2 gap-4">
           <Field label="Primer pago (día del mes)">
             {(c) => (
               <input
@@ -239,7 +239,7 @@ export function Ajustes() {
       </section>
 
       {/* ─── Presupuestos ─── */}
-      <Link to="/presupuestos" className={`${card} flex items-center justify-between gap-3`}>
+      <Link to="/presupuestos" className={`${card} flex items-center justify-between gap-4`}>
         <span className="min-w-0">
           <span className="text-sm font-medium text-white flex items-center gap-2"><PiggyBank size={20} className="text-indigo-300" aria-hidden="true" /> Presupuestos por categoría</span>
           <span className="text-xs text-gray-400 block mt-1">Límites mensuales de gasto y avisos al acercarte</span>
@@ -297,8 +297,8 @@ export function Ajustes() {
         </div>
 
         {savedKey ? (
-          <div className="flex items-center justify-between bg-accent-green/10 border border-accent-green/40 rounded-lg pl-3 pr-1 py-1">
-            <span className="text-xs text-accent-green">✓ API Key configurada</span>
+          <div className="flex items-center justify-between bg-accent-green/10 border border-accent-green/40 rounded-2xl pl-4 pr-1">
+            <span className="text-sm text-emerald-300">✓ API Key configurada</span>
             <button type="button" onClick={handleRemoveKey} className={`${iconButton} hover:text-rose-400`} aria-label="Quitar la API Key">
               <Trash2 size={14} aria-hidden="true" />
             </button>
@@ -308,9 +308,9 @@ export function Ajustes() {
             href="https://aistudio.google.com/app/apikey"
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex items-center gap-1 text-xs text-accent-cyan underline"
+            className="inline-flex items-center gap-1 min-h-12 text-sm text-accent-cyan underline"
           >
-            Obtener una clave gratis en Google AI Studio <ExternalLink size={10} aria-hidden="true" />
+            Obtener una clave gratis en Google AI Studio <ExternalLink size={14} aria-hidden="true" />
             <span className="sr-only">(se abre en otra pestaña)</span>
           </a>
         )}
@@ -334,7 +334,7 @@ export function Ajustes() {
             type="submit"
             disabled={savingKey || !keyInput.trim()}
             aria-label="Guardar API Key"
-            className="shrink-0 w-11 h-[42px] inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed text-white rounded-lg"
+            className="shrink-0 w-12 h-12 inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed text-white rounded-2xl"
           >
             <Save size={16} aria-hidden="true" />
           </button>
@@ -347,7 +347,7 @@ export function Ajustes() {
           description="Si lo apagas, la IA solo recibe lo que escribes y no podrá responder preguntas sobre tus finanzas."
         />
 
-        <div className="text-xs text-gray-400 border border-bg-border rounded-xl p-3 space-y-2">
+        <div className="text-xs text-gray-400 border border-bg-border rounded-xl p-4 space-y-2">
           <h3 className="text-gray-200 font-medium flex items-center gap-2">
             <ShieldCheck size={13} className="text-accent-green" aria-hidden="true" /> Qué se envía a Google Gemini
           </h3>
@@ -362,7 +362,7 @@ export function Ajustes() {
       {/* ─── Respaldo ─── */}
       <section aria-labelledby="aj-respaldo" className={card}>
         <h2 id="aj-respaldo" className={sectionTitle}><DatabaseBackup size={20} className="text-indigo-300" aria-hidden="true" /> Respaldo de datos</h2>
-        <p className="text-xs text-gray-400 mb-3">
+        <p className="text-xs text-gray-400 mb-4">
           Exporta un archivo con todo (movimientos, pagos, tarjetas, metas, presupuestos, recordatorios y preferencias) y guárdalo donde quieras.
           La API Key no se incluye. También sirve para pasar los datos entre el Lukas anterior y este.
         </p>
@@ -371,7 +371,7 @@ export function Ajustes() {
             type="button"
             onClick={handleExport}
             disabled={busy}
-            className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white text-sm py-3 rounded-xl"
+            className="flex items-center justify-center gap-2 h-12 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white text-sm font-semibold rounded-2xl"
           >
             <Download size={15} aria-hidden="true" /> Exportar
           </button>
@@ -379,7 +379,7 @@ export function Ajustes() {
             type="button"
             onClick={() => fileRef.current?.click()}
             disabled={busy}
-            className="flex items-center justify-center gap-2 bg-white/[0.06] border border-bg-field hover:border-gray-400 disabled:opacity-60 text-gray-100 text-sm py-3 rounded-xl"
+            className="flex items-center justify-center gap-2 h-12 bg-white/[0.06] border border-bg-field hover:border-gray-400 disabled:opacity-60 text-gray-100 text-sm font-medium rounded-2xl"
           >
             <Upload size={15} aria-hidden="true" /> Importar
           </button>

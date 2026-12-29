@@ -101,7 +101,7 @@ function CardForm({ initial, onSave, onClose }: {
         </>
       }
     >
-      <form id="card-form" onSubmit={submit} noValidate className="space-y-3">
+      <form id="card-form" onSubmit={submit} noValidate className="space-y-4">
         <Field label="Banco" error={errors.bank}>
           {(c) => (
             <select {...c} value={bank} onChange={(e) => setBank(e.target.value)} className={inputClass} required>
@@ -117,7 +117,7 @@ function CardForm({ initial, onSave, onClose }: {
           </Field>
         )}
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-4">
           <Field label="Últimos 4 dígitos (opcional)" error={errors.lastFour}>
             {(c) => <input {...c} value={lastFour} onChange={(e) => setLastFour(e.target.value.replace(/\D/g, '').slice(0, 4))} placeholder="1234" maxLength={4} inputMode="numeric" autoComplete="off" className={inputClass} />}
           </Field>
@@ -176,7 +176,7 @@ function AccountForm({ initial, onSave, onClose }: {
         </>
       }
     >
-      <form id="account-form" onSubmit={submit} noValidate className="space-y-3">
+      <form id="account-form" onSubmit={submit} noValidate className="space-y-4">
         <Field label="Cuenta" error={name === OTHER ? undefined : errors.name}>
           {(c) => (
             <select {...c} value={name} onChange={(e) => setName(e.target.value)} className={inputClass} required>
@@ -264,7 +264,7 @@ export function Tarjetas() {
             type="button"
             onClick={() => setShowForm(true)}
             aria-label={addLabel}
-            className="inline-flex items-center justify-center gap-2 h-12 min-w-12 px-3 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-2xl shadow-[0_8px_24px_rgba(79,70,229,0.35)] transition-colors"
+            className="inline-flex items-center justify-center gap-2 h-12 min-w-12 px-4 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-2xl shadow-[0_8px_24px_rgba(79,70,229,0.35)] transition-colors"
           >
             <Plus size={16} aria-hidden="true" />
             <span className="hidden sm:inline">{addLabel}</span>

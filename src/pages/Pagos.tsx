@@ -157,7 +157,7 @@ export function Pagos() {
             type="button"
             onClick={() => setShowForm(true)}
             aria-label={TITLES[tab][2]}
-            className="inline-flex items-center justify-center gap-2 h-12 min-w-12 px-3 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-2xl shadow-[0_8px_24px_rgba(79,70,229,0.35)] transition-colors"
+            className="inline-flex items-center justify-center gap-2 h-12 min-w-12 px-4 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-2xl shadow-[0_8px_24px_rgba(79,70,229,0.35)] transition-colors"
           >
             <Plus size={16} aria-hidden="true" />
             <span className="hidden sm:inline">{TITLES[tab][2]}</span>
@@ -180,7 +180,7 @@ export function Pagos() {
         <button type="button" aria-pressed={tab === 'recurring'} onClick={() => setTab('recurring')} className={tabClass(tab === 'recurring')}>
           Fijos
           {pendingRecurring.length > 0 && (
-            <span className="ml-2 text-xs bg-accent-yellow/20 text-accent-yellow px-2 py-1 rounded-full">
+            <span className="ml-2 text-xs bg-amber-400/15 text-amber-200 px-2 py-1 rounded-full">
               {pendingRecurring.length}<span className="sr-only"> pendientes este mes</span>
             </span>
           )}
@@ -211,7 +211,7 @@ export function Pagos() {
               {active.length > 0 && <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">{active.map(renderInstallment)}</div>}
               {completed.length > 0 && (
                 <>
-                  <h2 className="text-xs text-gray-400 mb-3">Completadas</h2>
+                  <h2 className="text-xs text-gray-400 mb-4">Completadas</h2>
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">{completed.map(renderInstallment)}</div>
                 </>
               )}
@@ -244,7 +244,7 @@ export function Pagos() {
               {pendingDebts.map(renderDebt)}
               {paidDebts.length > 0 && (
                 <>
-                  <h2 className="text-xs text-gray-400 pt-3 pb-1">Saldadas</h2>
+                  <h2 className="text-xs text-gray-400 pt-4 pb-1">Saldadas</h2>
                   {paidDebts.map(renderDebt)}
                 </>
               )}
@@ -258,9 +258,9 @@ export function Pagos() {
         <section aria-label="Pagos fijos">
           {recurring.length > 0 && (
             <p className="text-xs text-gray-400 mb-4">
-              Total fijo mensual: <span className="text-accent-yellow font-medium">{formatCOP(totalRecurring)}</span>
+              Total fijo mensual: <span className="text-amber-300 font-medium">{formatCOP(totalRecurring)}</span>
               {pendingRecurring.length > 0 && (
-                <span className="ml-2 text-accent-yellow">· {pendingRecurring.length} pendiente{pendingRecurring.length === 1 ? '' : 's'} este mes</span>
+                <span className="ml-2 text-amber-300">· {pendingRecurring.length} pendiente{pendingRecurring.length === 1 ? '' : 's'} este mes</span>
               )}
             </p>
           )}

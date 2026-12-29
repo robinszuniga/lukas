@@ -33,7 +33,7 @@ export function TransactionList({ transactions, onDelete, onUpdate }: Props) {
           const name = tx.description || tx.category
           const isIncome = tx.type === 'income'
           return (
-            <li key={tx.id} className="glass rounded-2xl pl-4 pr-2 py-3">
+            <li key={tx.id} className="glass rounded-2xl pl-4 pr-2 py-4">
               <div className="flex items-start gap-4">
                 <IconTile tone={isIncome ? 'income' : 'default'}><CategoryIcon category={tx.category} /></IconTile>
 
@@ -47,9 +47,10 @@ export function TransactionList({ transactions, onDelete, onUpdate }: Props) {
                   </div>
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-sm text-gray-400 truncate min-w-0">
-                      {tx.category}
+                      {/* La fecha primero: si el texto se corta, lo que se pierde es lo menos importante */}
+                      {formatShortDate(tx.date)}
+                      {` · ${tx.category}`}
                       {tx.payment_method ? ` · ${tx.payment_method}` : ''}
-                      {` · ${formatShortDate(tx.date)}`}
                     </p>
                     <div className="flex items-center shrink-0">
                       <button type="button" onClick={() => setEditing(tx)} className={iconButton} aria-label={`Editar movimiento: ${name}`}>

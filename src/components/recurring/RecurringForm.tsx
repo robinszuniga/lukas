@@ -58,12 +58,12 @@ export function RecurringForm({ initial, onSave, onClose }: Props) {
         </>
       }
     >
-      <form id="recurring-form" onSubmit={handleSubmit} noValidate className="space-y-3">
+      <form id="recurring-form" onSubmit={handleSubmit} noValidate className="space-y-4">
         <Field label="Nombre" error={errors.name}>
           {(c) => <input {...c} value={name} onChange={(e) => setName(e.target.value)} placeholder="Ej: Arriendo, Gym, Netflix" className={inputClass} required />}
         </Field>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-4">
           <Field label="Monto mensual" error={errors.amount}>
             {(c) => (
               <AmountInput

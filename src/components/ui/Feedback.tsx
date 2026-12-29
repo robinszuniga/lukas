@@ -207,12 +207,12 @@ function ConfirmDialog({ options, onClose }: { options: ConfirmOptions; onClose:
         </>
       }
     >
-      <div id={descId} className="space-y-3">
+      <div id={descId} className="space-y-4">
         {options.message && <p className="text-sm text-gray-200">{options.message}</p>}
         {options.details && options.details.length > 0 && (
           <dl className="bg-white/[0.04] border border-bg-border rounded-2xl px-4 py-4 space-y-2">
             {options.details.map((d) => (
-              <div key={d.label} className="flex items-baseline justify-between gap-3 text-sm">
+              <div key={d.label} className="flex items-baseline justify-between gap-4 text-sm">
                 <dt className="text-gray-400 shrink-0">{d.label}</dt>
                 <dd className="text-white text-right min-w-0 break-words">{d.value}</dd>
               </div>

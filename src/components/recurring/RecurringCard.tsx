@@ -28,16 +28,16 @@ export function RecurringCard({ item, lastPayment, reminder, onPost, onUndo, onE
   return (
     <article
       aria-label={`Pago fijo ${item.name}`}
-      className={`glass rounded-2xl px-4 pt-3 pb-2 ${isDue ? 'border-accent-yellow/40' : 'border-bg-border'}`}
+      className={`glass rounded-2xl p-4 ${isDue ? 'border-accent-yellow/40' : 'border-bg-border'}`}
     >
       <div className="flex items-center gap-4 min-w-0">
         <IconTile><CategoryIcon category={item.category} /></IconTile>
 
         <div className="flex-1 min-w-0">
           <h3 className="text-base font-semibold text-gray-100 truncate">{item.name}</h3>
-          <p className="text-sm text-gray-400 flex items-center gap-1 min-w-0">
-            <CalendarDays size={12} className="shrink-0" aria-hidden="true" />
-            <span className="truncate">
+          <p className="text-sm text-gray-400 flex items-start gap-1 min-w-0">
+            <CalendarDays size={12} className="shrink-0 mt-1" aria-hidden="true" />
+            <span className="break-words min-w-0">
               Cada día {item.day}
               {item.payment_method ? ` · ${item.payment_method}` : ''}
             </span>
@@ -49,7 +49,7 @@ export function RecurringCard({ item, lastPayment, reminder, onPost, onUndo, onE
 
       <div className="flex items-center justify-between gap-2 mt-1">
         {postedThisMonth ? (
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-4 min-w-0">
             <span className="text-xs text-accent-green flex items-center gap-1">
               <CheckCircle2 size={12} aria-hidden="true" /> Pagado este mes
             </span>

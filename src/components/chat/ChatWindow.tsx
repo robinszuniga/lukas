@@ -231,13 +231,13 @@ export function ChatWindow({ apiKey }: Props) {
         </dl>
       </details>
 
-      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 min-h-0" role="log" aria-live="polite" aria-label="Conversación con el asistente">
+      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4 min-h-0" role="log" aria-live="polite" aria-label="Conversación con el asistente">
         {messages.map((msg) => (
           <div key={msg.id}>
             {msg.role === 'user' && (
               <div className="flex justify-end">
                 <div className="flex items-end gap-2 max-w-[85%] min-w-0">
-                  <div className="bg-accent-indigo/20 border border-accent-indigo/40 text-white text-sm px-4 py-3 rounded-2xl rounded-br-sm break-words min-w-0">
+                  <div className="bg-accent-indigo/20 border border-accent-indigo/40 text-white text-sm px-4 py-4 rounded-2xl rounded-br-sm break-words min-w-0">
                     <span className="sr-only">Tú: </span>{msg.text}
                   </div>
                   <User size={16} className="text-gray-450 mb-1 shrink-0" aria-hidden="true" />
@@ -251,7 +251,7 @@ export function ChatWindow({ apiKey }: Props) {
                 <div className="flex flex-col gap-2 min-w-0">
                   <div
                     role={msg.error ? 'alert' : undefined}
-                    className={`text-sm px-4 py-3 rounded-2xl rounded-bl-sm border break-words whitespace-pre-line min-w-0 ${
+                    className={`text-sm px-4 py-4 rounded-2xl rounded-bl-sm border break-words whitespace-pre-line min-w-0 ${
                       msg.error
                         ? 'bg-accent-red/10 border-accent-red/40 text-red-200'
                         : 'bg-white/[0.06] border-bg-border text-gray-100'
@@ -264,7 +264,7 @@ export function ChatWindow({ apiKey }: Props) {
                     <button
                       type="button"
                       onClick={() => handleRetry(msg.retryText!)}
-                      className="self-start flex items-center gap-2 text-xs text-gray-200 border border-bg-field hover:border-gray-400 px-3 py-2 rounded-lg transition-colors"
+                      className="self-start flex items-center gap-2 text-xs text-gray-200 border border-bg-field hover:border-gray-400 px-4 py-2 rounded-lg transition-colors"
                     >
                       <RefreshCw size={11} aria-hidden="true" />
                       Reintentar
@@ -329,7 +329,7 @@ export function ChatWindow({ apiKey }: Props) {
                 key={ex}
                 type="button"
                 onClick={() => setInput(ex)}
-                className="text-xs bg-white/[0.06] border border-bg-border hover:border-accent-indigo/60 text-gray-200 px-3 py-2 rounded-full transition-colors text-left"
+                className="text-xs bg-white/[0.06] border border-bg-border hover:border-accent-indigo/60 text-gray-200 px-4 py-2 rounded-full transition-colors text-left"
               >
                 {ex}
               </button>
@@ -347,7 +347,7 @@ export function ChatWindow({ apiKey }: Props) {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ej: Pagué 45.000 en el bus con Nequi"
             autoComplete="off"
-            className="flex-1 min-w-0 bg-white/[0.06] border border-bg-field focus:border-accent-indigo rounded-xl px-4 py-3 text-sm text-white placeholder-gray-450 outline-none transition-colors"
+            className="flex-1 min-w-0 bg-white/[0.06] border border-bg-field focus:border-accent-indigo rounded-xl px-4 py-4 text-sm text-white placeholder-gray-450 outline-none transition-colors"
             disabled={loading}
           />
           <button

@@ -127,4 +127,12 @@ describe('campos y exportación', () => {
     expect(formatWhileTyping('')).toBe('')
     expect(formatWhileTyping('12.5x', 'USD')).toBe('12.5')
   })
+
+  it('un saldo negativo conserva el signo al precargarlo (antes se volvía positivo al guardar)', () => {
+    expect(toInputAmount(-50000)).toBe('-50.000')
+    expect(formatWhileTyping('-50000')).toBe('-50.000')
+    expect(toInputAmount(-12.5, 'USD')).toBe('-12.50')
+    // Sigue sin aceptarse como monto: al guardar sale «Monto inválido» y el saldo queda intacto
+    expect(parseMoney(toInputAmount(-50000))).toBeNull()
+  })
 })

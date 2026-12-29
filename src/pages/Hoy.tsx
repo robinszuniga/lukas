@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Settings, List, ChevronRight, CheckCircle2, BellRing, TrendingUp, ArrowUpRight, ArrowDownRight,
@@ -46,6 +46,40 @@ function pendingIcon(item: PendingItem): ReactNode {
   return item.debt?.type === 'owed_to_me'
     ? <HandCoins size={20} strokeWidth={1.8} />
     : <Handshake size={20} strokeWidth={1.8} />
+}
+
+let measureCanvas: HTMLCanvasElement | null = null
+
+/**
+ * ¿El texto cabe a 48 px (text-display) en el ancho de su párrafo? Si no, se usa 32 (text-title):
+ * los dos tamaños de la escala. Se mide con la fuente real y se repite al cargarla o al cambiar el ancho.
+ */
+function useFitsAt48(text: string, enabled: boolean) {
+  const ref = useRef<HTMLParagraphElement>(null)
+  const [fits, setFits] = useState(true)
+
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!enabled || !el) return
+    let alive = true
+    const check = () => {
+      if (!alive) return
+      measureCanvas ??= document.createElement('canvas')
+      const ctx = measureCanvas.getContext('2d')
+      if (!ctx) return
+      ctx.font = `700 48px ${getComputedStyle(el).fontFamily}`
+      // tracking-tight acerca las letras 0,025em cada una
+      const width = ctx.measureText(text).width - 0.025 * 48 * text.length
+      setFits(width <= el.clientWidth)
+    }
+    check()
+    document.fonts?.ready.then(check).catch(() => {})
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(check) : null
+    observer?.observe(el)
+    return () => { alive = false; observer?.disconnect() }
+  }, [text, enabled])
+
+  return { ref, fits }
 }
 
 /** Variación frente al mismo tramo del mes anterior. */
@@ -179,9 +213,10 @@ export function Hoy() {
   const activeCount = pendingItems.filter((p) => reminders.isActive(p.kind, p.id)).length
   const budgetPreview = budget.lines.slice(0, 3)
 
-  // El número principal va a 48 px; si es muy largo baja a 32 para no salirse de la tarjeta
+  // El número principal va a 48 px; solo si de verdad no cabe en la tarjeta baja a 32
   const freeText = formatCOP(free)
-  const freeSize = freeText.length > 10 ? 'text-title' : 'text-display'
+  const freeFit = useFitsAt48(freeText, !loading)
+  const freeSize = freeFit.fits ? 'text-display' : 'text-title'
 
   return (
     <div className="px-4 pt-6">
@@ -206,7 +241,7 @@ export function Hoy() {
         <div className="flex items-center justify-between gap-4">
           <h2 id="hoy-libre" className="text-xs font-semibold uppercase tracking-[0.08em] text-gray-400">Libre hasta tu pago</h2>
           {days >= 0 && (
-            <span className="h-6 px-3 inline-flex items-center rounded-full text-xs font-medium text-indigo-100 bg-indigo-500/20 border border-indigo-400/35 whitespace-nowrap">
+            <span className="h-6 px-4 inline-flex items-center rounded-full text-xs font-medium text-indigo-100 bg-indigo-500/20 border border-indigo-400/35 whitespace-nowrap">
               {days === 0 ? '¡Hoy es día de pago!' : `en ${days} día${days === 1 ? '' : 's'}`}
             </span>
           )}
@@ -214,7 +249,7 @@ export function Hoy() {
         {loading ? (
           <div className="h-14 w-56 bg-white/[0.06] rounded-2xl animate-pulse mt-2" aria-hidden="true" />
         ) : (
-          <p className={`mt-2 ${freeSize} font-bold tracking-tight whitespace-nowrap ${
+          <p ref={freeFit.ref} className={`mt-2 ${freeSize} font-bold tracking-tight whitespace-nowrap ${
             free >= 0 ? 'text-cyan-300 [text-shadow:0_0_32px_rgba(34,211,238,0.35)]' : 'text-rose-400'
           }`}>
             {freeText}
@@ -228,10 +263,11 @@ export function Hoy() {
               : days > 0
                 ? <>Puedes gastar <strong className="font-semibold text-white">~{formatCOP(perDay)} por día</strong></>
                 : pendingTotal > 0
-                  ? 'Ya está descontado lo pendiente'
+                  ? `Ya descontados ${formatCOP(pendingTotal)} de pendientes`
                   : 'Sin pendientes este mes'}
         </p>
-        {income > 0 && pendingTotal > 0 && (
+        {/* Solo cuando la línea de arriba habla del gasto por día (si no, ya dice esto mismo) */}
+        {income > 0 && free >= 0 && days > 0 && pendingTotal > 0 && (
           <p className="text-sm text-gray-400">Ya descontados {formatCOP(pendingTotal)} de pendientes</p>
         )}
 
@@ -324,14 +360,15 @@ export function Hoy() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 pl-14 mt-2">
-                    <p className="flex-1 min-w-0 text-base font-semibold text-white truncate">{formatCOP(item.amount)}</p>
+                  {/* En pantallas angostas la fila no se sangra, para que el monto nunca se corte */}
+                  <div className="flex items-center gap-2 min-[380px]:pl-14 mt-2">
+                    <p className="flex-1 text-base font-semibold text-white whitespace-nowrap">{formatCOP(item.amount)}</p>
                     <ReminderButton name={item.name} state={state} onClick={() => setReminderTarget(item)} />
                     <button
                       type="button"
                       onClick={() => pay(item)}
                       aria-label={item.kind === 'debt' ? `Marcar como saldada la deuda de ${item.name}` : `Pagar ${item.name}`}
-                      className="h-12 px-6 rounded-2xl text-sm font-semibold text-emerald-300 bg-emerald-400/15 border border-emerald-400/40 active:bg-emerald-400/25 shrink-0"
+                      className="h-12 px-4 min-[380px]:px-6 rounded-2xl text-sm font-semibold text-emerald-300 bg-emerald-400/15 border border-emerald-400/40 active:bg-emerald-400/25 shrink-0"
                     >
                       {item.kind === 'debt' ? 'Saldar' : 'Pagar'}
                     </button>
@@ -382,7 +419,7 @@ export function Hoy() {
             {sortedCards.map((c) => {
               const d = daysUntilBilling(c.billing_day!)
               return (
-                <li key={c.id} className="flex items-center gap-4 min-w-0 py-3 first:pt-0 last:pb-0">
+                <li key={c.id} className="flex items-center gap-4 min-w-0 py-4 first:pt-0 last:pb-0">
                   <span className="w-3 h-3 rounded-full shrink-0" style={{ background: c.color, boxShadow: `0 0 12px ${c.color}` }} aria-hidden="true" />
                   <div className="flex-1 min-w-0">
                     <p className="text-base text-gray-100 truncate">{c.bank_name}</p>
@@ -435,7 +472,7 @@ export function Hoy() {
         ) : (
           <ul className="divide-y divide-bg-border">
             {recent.map((tx) => (
-              <li key={tx.id} className="flex items-center gap-4 py-3 first:pt-0 last:pb-0">
+              <li key={tx.id} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
                 <IconTile tone={tx.type === 'income' ? 'income' : 'default'}><CategoryIcon category={tx.category} /></IconTile>
                 <div className="flex-1 min-w-0">
                   <p className="text-base text-gray-100 truncate">{tx.description || tx.category}</p>

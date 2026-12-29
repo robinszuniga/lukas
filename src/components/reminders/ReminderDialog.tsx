@@ -98,12 +98,13 @@ export function ReminderDialog({ kind, name, dueDate, setting, defaults, onSave,
         </p>
 
         {!dueDate && (
-          <p role="note" className="text-xs text-accent-yellow bg-accent-yellow/10 border border-accent-yellow/30 rounded-lg px-3 py-2">
+          <p role="note" className="text-xs text-accent-yellow bg-accent-yellow/10 border border-accent-yellow/30 rounded-lg px-4 py-2">
             Este registro no tiene fecha límite. Agrégale una (botón de editar) para que el recordatorio pueda avisarte.
           </p>
         )}
 
-        <label className="flex items-center gap-3 text-sm text-gray-100">
+        {/* Toda la fila (48 px) marca la casilla, no solo el cuadrito */}
+        <label className="flex items-center gap-4 min-h-12 text-base text-gray-100 cursor-pointer">
           <input
             type="checkbox"
             checked={enabled}
@@ -125,7 +126,7 @@ export function ReminderDialog({ kind, name, dueDate, setting, defaults, onSave,
         <div>
           <p id="posponer-titulo" className="text-xs text-gray-400 mb-2">Posponer el aviso</p>
           {snoozedUntil ? (
-            <div className="flex items-center justify-between gap-3 bg-white/[0.06] border border-bg-border rounded-lg px-3 py-2">
+            <div className="flex items-center justify-between gap-4 bg-white/[0.06] border border-bg-border rounded-lg px-4 py-2">
               <p className="text-sm text-gray-200">Pospuesto hasta el {formatDate(snoozedUntil)}</p>
               <button type="button" onClick={() => setSnoozedUntil(null)} className="text-sm text-accent-cyan shrink-0 min-h-12 px-2 -mr-2">
                 Quitar

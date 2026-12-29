@@ -54,7 +54,7 @@ function BudgetForm({ editing, available, onSave, onClose }: FormProps) {
         </>
       }
     >
-      <form id="budget-form" onSubmit={submit} noValidate className="space-y-3">
+      <form id="budget-form" onSubmit={submit} noValidate className="space-y-4">
         {!editing && (
           <Field label="Categoría de gasto">
             {(c) => (
@@ -145,7 +145,7 @@ export function Presupuestos() {
       />
 
       {loading ? (
-        <div className="space-y-3" aria-hidden="true">
+        <div className="space-y-4" aria-hidden="true">
           {[1, 2, 3].map((i) => <div key={i} className="h-24 glass rounded-2xl animate-pulse" />)}
         </div>
       ) : lines.length === 0 ? (
@@ -183,7 +183,7 @@ export function Presupuestos() {
               </div>
             </dl>
             {(totals.over > 0 || totals.near > 0) && (
-              <p role="status" className="text-xs mt-3 text-gray-200">
+              <p role="status" className="text-xs mt-4 text-gray-200">
                 {totals.over > 0 && <span className="text-rose-400">{totals.over} superado{totals.over === 1 ? '' : 's'}</span>}
                 {totals.over > 0 && totals.near > 0 && ' · '}
                 {totals.near > 0 && <span className="text-accent-yellow">{totals.near} cerca del límite</span>}
@@ -191,7 +191,7 @@ export function Presupuestos() {
             )}
           </section>
 
-          <ul className="space-y-3">
+          <ul className="space-y-4">
             {lines.map((line) => (
               <li
                 key={line.category}

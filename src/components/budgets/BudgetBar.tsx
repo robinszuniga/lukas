@@ -39,10 +39,11 @@ export function BudgetBar({ line, compact, actions }: Props) {
           </p>
         </>
       ) : (
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <p className={`${compact ? 'text-sm' : 'text-base font-medium'} text-gray-100 truncate min-w-0 flex items-center gap-2`}>
+        // Si no caben en una línea, los montos bajan a la siguiente: el nombre nunca se corta
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-2">
+          <p className={`${compact ? 'text-sm' : 'text-base font-medium'} text-gray-100 flex items-center gap-2`}>
             <CategoryIcon category={line.category} size={16} className="text-indigo-200 shrink-0" />
-            <span className="truncate">{line.category}</span>
+            <span>{line.category}</span>
           </p>
           <p className="text-sm text-gray-200 shrink-0">
             {formatCOP(line.spent)} <span className="text-gray-400">de {formatCOP(line.limit)}</span>
