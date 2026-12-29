@@ -11,15 +11,15 @@ interface Props {
 
 export function Header({ title, subtitle, right, showMonth = true }: Props) {
   return (
-    <header className="mb-4 flex items-start justify-between gap-3">
+    <header className="mb-6 flex items-center justify-between gap-4 min-h-12">
       <div className="min-w-0">
-        <h1 className="text-xl font-semibold text-white leading-tight">{title}</h1>
-        {subtitle && <p className="text-xs text-gray-400 mt-0.5">{subtitle}</p>}
+        <h1 className="font-display text-title font-semibold text-white tracking-tight truncate">{title}</h1>
+        {subtitle && <p className="text-sm text-gray-400">{subtitle}</p>}
       </div>
-      <div className="flex items-center gap-1 shrink-0">
+      <div className="flex items-center gap-2 shrink-0">
         {right}
         {showMonth && (
-          <span className="ml-1 text-[11px] text-gray-400 bg-bg-card border border-bg-border px-2.5 py-1 rounded-full capitalize whitespace-nowrap">
+          <span className="glass h-8 inline-flex items-center px-3 text-xs text-gray-300 rounded-full capitalize whitespace-nowrap">
             {monthLabel(currentMonth())}
           </span>
         )}

@@ -186,7 +186,7 @@ export function ChatWindow({ apiKey }: Props) {
       const created = await db.createTransaction(data)
       setMessages((prev) => prev.map((m) => m.id === msgId ? { ...m, saved: true } : m))
       const summary = `${data.type === 'income' ? 'Ingreso' : 'Gasto'} de ${formatCOP(data.amount)} registrado en ${data.category}.`
-      addMsg({ role: 'assistant', text: `✅ ${summary}` })
+      addMsg({ role: 'assistant', text: `Listo: ${summary}` })
       toast({
         message: summary,
         actionLabel: 'Deshacer',
@@ -211,7 +211,7 @@ export function ChatWindow({ apiKey }: Props) {
   return (
     <div className="flex flex-col h-full">
       <details className="shrink-0 border-b border-bg-border px-4 py-2 text-xs text-gray-400">
-        <summary className="cursor-pointer flex items-center gap-1.5 py-1 text-gray-200">
+        <summary className="cursor-pointer flex items-center gap-2 py-1 text-gray-200">
           <ShieldCheck size={13} className="text-accent-green shrink-0" aria-hidden="true" />
           ¿Qué se envía a Google Gemini?
         </summary>
@@ -237,24 +237,24 @@ export function ChatWindow({ apiKey }: Props) {
             {msg.role === 'user' && (
               <div className="flex justify-end">
                 <div className="flex items-end gap-2 max-w-[85%] min-w-0">
-                  <div className="bg-accent-indigo/20 border border-accent-indigo/40 text-white text-sm px-4 py-2.5 rounded-2xl rounded-br-sm break-words min-w-0">
+                  <div className="bg-accent-indigo/20 border border-accent-indigo/40 text-white text-sm px-4 py-3 rounded-2xl rounded-br-sm break-words min-w-0">
                     <span className="sr-only">Tú: </span>{msg.text}
                   </div>
-                  <User size={16} className="text-gray-450 mb-0.5 shrink-0" aria-hidden="true" />
+                  <User size={16} className="text-gray-450 mb-1 shrink-0" aria-hidden="true" />
                 </div>
               </div>
             )}
 
             {msg.role === 'assistant' && (
               <div className="flex items-end gap-2 max-w-[85%] min-w-0">
-                <Bot size={16} className="text-accent-cyan mb-0.5 shrink-0" aria-hidden="true" />
-                <div className="flex flex-col gap-1.5 min-w-0">
+                <Bot size={16} className="text-accent-cyan mb-1 shrink-0" aria-hidden="true" />
+                <div className="flex flex-col gap-2 min-w-0">
                   <div
                     role={msg.error ? 'alert' : undefined}
-                    className={`text-sm px-4 py-2.5 rounded-2xl rounded-bl-sm border break-words whitespace-pre-line min-w-0 ${
+                    className={`text-sm px-4 py-3 rounded-2xl rounded-bl-sm border break-words whitespace-pre-line min-w-0 ${
                       msg.error
                         ? 'bg-accent-red/10 border-accent-red/40 text-red-200'
-                        : 'bg-bg-elevated border-bg-border text-gray-100'
+                        : 'bg-white/[0.06] border-bg-border text-gray-100'
                     }`}
                   >
                     <span className="sr-only">{msg.error ? 'Error: ' : 'Asistente: '}</span>{msg.text}
@@ -264,7 +264,7 @@ export function ChatWindow({ apiKey }: Props) {
                     <button
                       type="button"
                       onClick={() => handleRetry(msg.retryText!)}
-                      className="self-start flex items-center gap-1.5 text-xs text-gray-200 border border-bg-field hover:border-gray-400 px-3 py-2 rounded-lg transition-colors"
+                      className="self-start flex items-center gap-2 text-xs text-gray-200 border border-bg-field hover:border-gray-400 px-3 py-2 rounded-lg transition-colors"
                     >
                       <RefreshCw size={11} aria-hidden="true" />
                       Reintentar
@@ -291,7 +291,7 @@ export function ChatWindow({ apiKey }: Props) {
         {loading && (
           <div className="flex items-center gap-2 max-w-[85%]">
             <Bot size={16} className="text-accent-cyan shrink-0" aria-hidden="true" />
-            <div className="bg-bg-elevated border border-bg-border pl-4 pr-1 py-1 rounded-2xl rounded-bl-sm flex items-center gap-2">
+            <div className="bg-white/[0.06] border border-bg-border pl-4 pr-1 py-1 rounded-2xl rounded-bl-sm flex items-center gap-2">
               {retryCountdown !== null ? (
                 <span className="text-xs text-gray-400">Reintentando en {retryCountdown} s…</span>
               ) : (
@@ -329,7 +329,7 @@ export function ChatWindow({ apiKey }: Props) {
                 key={ex}
                 type="button"
                 onClick={() => setInput(ex)}
-                className="text-xs bg-bg-elevated border border-bg-border hover:border-accent-indigo/60 text-gray-200 px-3 py-2 rounded-full transition-colors text-left"
+                className="text-xs bg-white/[0.06] border border-bg-border hover:border-accent-indigo/60 text-gray-200 px-3 py-2 rounded-full transition-colors text-left"
               >
                 {ex}
               </button>
@@ -347,7 +347,7 @@ export function ChatWindow({ apiKey }: Props) {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ej: Pagué 45.000 en el bus con Nequi"
             autoComplete="off"
-            className="flex-1 min-w-0 bg-bg-elevated border border-bg-field focus:border-accent-indigo rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-450 outline-none transition-colors"
+            className="flex-1 min-w-0 bg-white/[0.06] border border-bg-field focus:border-accent-indigo rounded-xl px-4 py-3 text-sm text-white placeholder-gray-450 outline-none transition-colors"
             disabled={loading}
           />
           <button

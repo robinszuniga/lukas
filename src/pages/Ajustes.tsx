@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowLeft, Key, Save, Trash2, Download, Upload, CalendarClock, DatabaseBackup, ExternalLink, Info,
-  Coins, Bell, ShieldCheck, PiggyBank, ChevronRight,
+  Coins, Bell, ShieldCheck, PiggyBank, ChevronRight, Sparkles,
 } from 'lucide-react'
 import { Header } from '@/components/layout/Header'
 import { Field } from '@/components/ui/Field'
@@ -15,15 +15,15 @@ import { db } from '@/lib/db'
 import { applyBackup, exportBackupFile, readBackupFile } from '@/lib/backup'
 import { describeCounts } from '@/lib/backupFormat'
 import { CURRENCIES, currencyInfo, formatMoney } from '@/lib/money'
-import { REMINDER_DAY_OPTIONS, setNotificationsOn, setPrefs } from '@/lib/prefs'
+import { REMINDER_DAY_OPTIONS, setGlassOn, setNotificationsOn, setPrefs } from '@/lib/prefs'
 import { notificationStatus, requestNotificationPermission } from '@/lib/notifications'
 import { NEVER_SHARED, SHARED_ALWAYS, SHARED_ON_QUESTIONS } from '@/lib/ai/privacy'
 import { formatDate } from '@/lib/dates'
 
-const APP_VERSION = '2.3.1'
+const APP_VERSION = '2.4.0'
 
-const card = 'bg-bg-card border border-bg-border rounded-2xl p-4'
-const sectionTitle = 'text-sm font-medium text-white flex items-center gap-2 mb-1'
+const card = 'glass rounded-3xl p-6'
+const sectionTitle = 'font-display text-xl font-semibold text-white flex items-center gap-2 mb-2'
 
 export function Ajustes() {
   const prefs = usePrefs()
@@ -164,7 +164,7 @@ export function Ajustes() {
   const notif = notificationStatus()
 
   return (
-    <div className="px-4 pt-4 space-y-4">
+    <div className="px-4 pt-6 space-y-4">
       <Header
         title="Ajustes"
         subtitle="Configuración de la app"
@@ -178,7 +178,7 @@ export function Ajustes() {
 
       {/* ─── Moneda ─── */}
       <section aria-labelledby="aj-moneda" className={card}>
-        <h2 id="aj-moneda" className={sectionTitle}><Coins size={14} className="text-indigo-300" aria-hidden="true" /> Moneda y formato</h2>
+        <h2 id="aj-moneda" className={sectionTitle}><Coins size={20} className="text-indigo-300" aria-hidden="true" /> Moneda y formato</h2>
         <Field
           label="Moneda en la que se muestran los importes"
           hint={
@@ -198,9 +198,20 @@ export function Ajustes() {
         </Field>
       </section>
 
+      {/* ─── Apariencia ─── */}
+      <section aria-labelledby="aj-apariencia" className={card}>
+        <h2 id="aj-apariencia" className={sectionTitle}><Sparkles size={20} className="text-indigo-300" aria-hidden="true" /> Apariencia</h2>
+        <Switch
+          checked={prefs.glassOn}
+          onChange={setGlassOn}
+          label="Efecto vidrio"
+          description="Tarjetas translúcidas y barras que desenfocan lo que pasa por detrás. Si tu celular va lento, apágalo y todo queda con fondos sólidos. Solo cambia en este dispositivo."
+        />
+      </section>
+
       {/* ─── Días de pago ─── */}
       <section aria-labelledby="aj-pago" className={card}>
-        <h2 id="aj-pago" className={sectionTitle}><CalendarClock size={14} className="text-indigo-300" aria-hidden="true" /> Días de pago</h2>
+        <h2 id="aj-pago" className={sectionTitle}><CalendarClock size={20} className="text-indigo-300" aria-hidden="true" /> Días de pago</h2>
         <p className="text-xs text-gray-400 mb-3">La pantalla Hoy te dice cuánto te queda hasta el siguiente.</p>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Primer pago (día del mes)">
@@ -230,8 +241,8 @@ export function Ajustes() {
       {/* ─── Presupuestos ─── */}
       <Link to="/presupuestos" className={`${card} flex items-center justify-between gap-3`}>
         <span className="min-w-0">
-          <span className="text-sm font-medium text-white flex items-center gap-2"><PiggyBank size={14} className="text-indigo-300" aria-hidden="true" /> Presupuestos por categoría</span>
-          <span className="text-xs text-gray-400 block mt-0.5">Límites mensuales de gasto y avisos al acercarte</span>
+          <span className="text-sm font-medium text-white flex items-center gap-2"><PiggyBank size={20} className="text-indigo-300" aria-hidden="true" /> Presupuestos por categoría</span>
+          <span className="text-xs text-gray-400 block mt-1">Límites mensuales de gasto y avisos al acercarte</span>
         </span>
         <ChevronRight size={16} className="text-gray-400 shrink-0" aria-hidden="true" />
       </Link>
@@ -239,7 +250,7 @@ export function Ajustes() {
       {/* ─── Recordatorios ─── */}
       <section aria-labelledby="aj-recordatorios" className={`${card} space-y-4`}>
         <div>
-          <h2 id="aj-recordatorios" className={sectionTitle}><Bell size={14} className="text-indigo-300" aria-hidden="true" /> Recordatorios de pagos</h2>
+          <h2 id="aj-recordatorios" className={sectionTitle}><Bell size={20} className="text-indigo-300" aria-hidden="true" /> Recordatorios de pagos</h2>
           <p className="text-xs text-gray-400">Para cuotas, deudas con fecha y pagos fijos. Cada uno se puede ajustar o posponer desde su campana.</p>
         </div>
 
@@ -281,7 +292,7 @@ export function Ajustes() {
       {/* ─── IA ─── */}
       <section aria-labelledby="aj-ia" className={`${card} space-y-4`}>
         <div>
-          <h2 id="aj-ia" className={sectionTitle}><Key size={14} className="text-indigo-300" aria-hidden="true" /> Asistente con IA (Gemini)</h2>
+          <h2 id="aj-ia" className={sectionTitle}><Key size={20} className="text-indigo-300" aria-hidden="true" /> Asistente con IA (Gemini)</h2>
           <p className="text-xs text-gray-400">Solo para el modo «Con IA» de Registrar. La clave se guarda únicamente en este dispositivo y no viaja en los respaldos.</p>
         </div>
 
@@ -337,7 +348,7 @@ export function Ajustes() {
         />
 
         <div className="text-xs text-gray-400 border border-bg-border rounded-xl p-3 space-y-2">
-          <h3 className="text-gray-200 font-medium flex items-center gap-1.5">
+          <h3 className="text-gray-200 font-medium flex items-center gap-2">
             <ShieldCheck size={13} className="text-accent-green" aria-hidden="true" /> Qué se envía a Google Gemini
           </h3>
           <p><span className="text-gray-200">Siempre:</span> {SHARED_ALWAYS}</p>
@@ -350,7 +361,7 @@ export function Ajustes() {
 
       {/* ─── Respaldo ─── */}
       <section aria-labelledby="aj-respaldo" className={card}>
-        <h2 id="aj-respaldo" className={sectionTitle}><DatabaseBackup size={14} className="text-indigo-300" aria-hidden="true" /> Respaldo de datos</h2>
+        <h2 id="aj-respaldo" className={sectionTitle}><DatabaseBackup size={20} className="text-indigo-300" aria-hidden="true" /> Respaldo de datos</h2>
         <p className="text-xs text-gray-400 mb-3">
           Exporta un archivo con todo (movimientos, pagos, tarjetas, metas, presupuestos, recordatorios y preferencias) y guárdalo donde quieras.
           La API Key no se incluye. También sirve para pasar los datos entre el Lukas anterior y este.
@@ -360,7 +371,7 @@ export function Ajustes() {
             type="button"
             onClick={handleExport}
             disabled={busy}
-            className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white text-sm py-2.5 rounded-xl"
+            className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white text-sm py-3 rounded-xl"
           >
             <Download size={15} aria-hidden="true" /> Exportar
           </button>
@@ -368,7 +379,7 @@ export function Ajustes() {
             type="button"
             onClick={() => fileRef.current?.click()}
             disabled={busy}
-            className="flex items-center justify-center gap-2 bg-bg-elevated border border-bg-field hover:border-gray-400 disabled:opacity-60 text-gray-100 text-sm py-2.5 rounded-xl"
+            className="flex items-center justify-center gap-2 bg-white/[0.06] border border-bg-field hover:border-gray-400 disabled:opacity-60 text-gray-100 text-sm py-3 rounded-xl"
           >
             <Upload size={15} aria-hidden="true" /> Importar
           </button>
@@ -390,7 +401,7 @@ export function Ajustes() {
 
       {/* ─── Acerca de ─── */}
       <section aria-labelledby="aj-acerca" className={card}>
-        <h2 id="aj-acerca" className={sectionTitle}><Info size={14} className="text-indigo-300" aria-hidden="true" /> Acerca de Lukas</h2>
+        <h2 id="aj-acerca" className={sectionTitle}><Info size={20} className="text-indigo-300" aria-hidden="true" /> Acerca de Lukas</h2>
         <p className="text-xs text-gray-400">
           Versión {APP_VERSION}. Tus datos viven solo en este dispositivo: no hay cuentas, servidores ni sincronización automática.
           Exporta un respaldo de vez en cuando.

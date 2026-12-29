@@ -31,9 +31,13 @@ export function ReminderButton({ name, state, onClick }: { name: string; state: 
       type="button"
       onClick={onClick}
       aria-label={`Recordatorio de ${name}: ${status}. Configurar`}
-      className={`${iconButton} ${state.active && state.enabled ? 'text-accent-yellow' : ''}`}
+      className={`${iconButton} border ${
+        state.active && state.enabled
+          ? 'text-amber-300 bg-amber-400/10 border-amber-400/30'
+          : 'bg-white/[0.05] border-white/[0.10]'
+      }`}
     >
-      <Icon size={15} aria-hidden="true" />
+      <Icon size={20} aria-hidden="true" />
     </button>
   )
 }
@@ -121,9 +125,9 @@ export function ReminderDialog({ kind, name, dueDate, setting, defaults, onSave,
         <div>
           <p id="posponer-titulo" className="text-xs text-gray-400 mb-2">Posponer el aviso</p>
           {snoozedUntil ? (
-            <div className="flex items-center justify-between gap-3 bg-bg-elevated border border-bg-border rounded-lg px-3 py-2">
+            <div className="flex items-center justify-between gap-3 bg-white/[0.06] border border-bg-border rounded-lg px-3 py-2">
               <p className="text-sm text-gray-200">Pospuesto hasta el {formatDate(snoozedUntil)}</p>
-              <button type="button" onClick={() => setSnoozedUntil(null)} className="text-xs text-accent-cyan shrink-0 py-1">
+              <button type="button" onClick={() => setSnoozedUntil(null)} className="text-sm text-accent-cyan shrink-0 min-h-12 px-2 -mr-2">
                 Quitar
               </button>
             </div>
@@ -135,7 +139,7 @@ export function ReminderDialog({ kind, name, dueDate, setting, defaults, onSave,
                   type="button"
                   disabled={!enabled}
                   onClick={() => setSnoozedUntil(addDays(today(), d))}
-                  className="py-2 rounded-lg text-sm text-gray-200 bg-bg-elevated border border-bg-field hover:border-gray-400 disabled:opacity-60"
+                  className="h-12 rounded-2xl text-sm text-gray-200 bg-white/[0.06] border border-bg-field hover:border-gray-400 disabled:opacity-60"
                 >
                   {label}
                 </button>

@@ -1,10 +1,11 @@
 import { useId, useState } from 'react'
 import { Trash2, Plus, Pencil } from 'lucide-react'
 import { formatCOP } from '@/lib/currency'
-import { amountErrorMessage, currencyInfo, parseMoney } from '@/lib/money'
+import { amountErrorMessage, parseMoney } from '@/lib/money'
 import { formatDate } from '@/lib/dates'
 import type { Goal } from '@/types'
-import { iconButton } from '@/components/ui/styles'
+import { iconButton, inputClass } from '@/components/ui/styles'
+import { AmountInput } from '@/components/ui/AmountInput'
 
 interface Props {
   goal: Goal
@@ -31,11 +32,11 @@ export function GoalCard({ goal, onAdd, onEdit, onDelete }: Props) {
   }
 
   return (
-    <article aria-label={`Meta ${goal.name}`} className={`bg-bg-card border rounded-xl p-4 ${done ? 'border-accent-green/40' : 'border-bg-border'}`}>
+    <article aria-label={`Meta ${goal.name}`} className={`glass rounded-2xl p-4 ${done ? 'border-accent-green/40' : 'border-bg-border'}`}>
       <div className="flex items-start gap-2 mb-3 min-w-0">
         <span className="text-2xl shrink-0" aria-hidden="true">{goal.emoji}</span>
         <div className="flex-1 min-w-0">
-          <h3 className="text-sm font-medium text-white truncate">{goal.name}</h3>
+          <h3 className="text-base font-semibold text-white truncate">{goal.name}</h3>
           {goal.deadline && <p className="text-xs text-gray-400">Para el {formatDate(goal.deadline)}</p>}
         </div>
         <div className="flex items-center shrink-0">
@@ -51,10 +52,10 @@ export function GoalCard({ goal, onAdd, onEdit, onDelete }: Props) {
             </button>
           )}
           <button type="button" onClick={() => onEdit(goal)} className={iconButton} aria-label={`Editar meta ${goal.name}`}>
-            <Pencil size={14} aria-hidden="true" />
+            <Pencil size={16} aria-hidden="true" />
           </button>
           <button type="button" onClick={() => onDelete(goal)} className={`${iconButton} hover:text-rose-400`} aria-label={`Eliminar meta ${goal.name}`}>
-            <Trash2 size={14} aria-hidden="true" />
+            <Trash2 size={16} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -70,7 +71,7 @@ export function GoalCard({ goal, onAdd, onEdit, onDelete }: Props) {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(pct)}
-          className="w-full bg-bg-elevated rounded-full h-2"
+          className="w-full bg-white/[0.06] rounded-full h-2"
         >
           <div
             className={`h-2 rounded-full transition-all ${done ? 'bg-accent-green' : 'bg-gradient-to-r from-accent-indigo to-accent-cyan'}`}
@@ -87,16 +88,15 @@ export function GoalCard({ goal, onAdd, onEdit, onDelete }: Props) {
         <div className="mt-3">
           <label htmlFor={inputId} className="sr-only">Monto a abonar a {goal.name}</label>
           <div className="flex gap-2">
-            <input
+            <AmountInput
               id={inputId}
               value={inputVal}
-              onChange={(e) => { setInputVal(e.target.value); setError(null) }}
+              onValueChange={(v) => { setInputVal(v); setError(null) }}
               onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
               placeholder="Monto a abonar"
-              inputMode={currencyInfo().decimals === 0 ? 'numeric' : 'decimal'}
               autoFocus
               aria-invalid={error ? true : undefined}
-              className="flex-1 min-w-0 bg-bg-elevated border border-bg-field rounded-lg px-3 py-2 text-sm text-white placeholder-gray-450 outline-none focus:border-accent-indigo"
+              className={`${inputClass} flex-1`}
             />
             <button
               type="button"

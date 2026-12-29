@@ -17,19 +17,6 @@ export const CATEGORIES: Category[] = [
   'Ropa', 'Antojos', 'Salud', 'Servicios', 'Ahorro', 'Otro',
 ]
 
-export const CATEGORY_ICONS: Record<Category, string> = {
-  Alimentación: '🍔',
-  Transporte: '🚌',
-  Entretenimiento: '🎬',
-  Educación: '📚',
-  Ropa: '👕',
-  Antojos: '🍩',
-  Salud: '💊',
-  Servicios: '⚡',
-  Ahorro: '💰',
-  Otro: '📦',
-}
-
 export const CATEGORY_COLORS: Record<Category, string> = {
   Alimentación: '#f59e0b',
   Transporte: '#3b82f6',

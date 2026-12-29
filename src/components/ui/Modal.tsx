@@ -102,23 +102,23 @@ export function Modal({ title, onClose, children, footer, role = 'dialog', descr
         aria-labelledby={titleId}
         aria-describedby={describedBy}
         tabIndex={-1}
-        className="bg-bg-card border border-bg-border rounded-t-2xl sm:rounded-2xl w-full sm:max-w-md flex flex-col shadow-2xl"
+        className="glass-sheet rounded-t-3xl sm:rounded-3xl w-full sm:max-w-md flex flex-col"
         // Si hay un aviso arriba, el diálogo empieza debajo de él
         style={{ maxHeight: 'min(85dvh, calc(100dvh - var(--toast-space, 0px) - 1rem))' }}
       >
-        <div className="flex items-center justify-between gap-3 pl-5 pr-3 py-3 border-b border-bg-border shrink-0">
-          <h2 id={titleId} className="font-semibold text-white text-sm">{title}</h2>
+        <div className="flex items-center justify-between gap-4 pl-6 pr-2 py-2 border-b border-bg-border shrink-0">
+          <h2 id={titleId} className="font-display font-semibold text-white text-xl">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Cerrar" className={iconButton}>
             <X size={18} aria-hidden="true" />
           </button>
         </div>
 
-        <div className="overflow-y-auto flex-1 px-5 py-4">{children}</div>
+        <div className="overflow-y-auto flex-1 px-6 py-4">{children}</div>
 
         {footer && (
           <div
-            className="px-5 pt-3 border-t border-bg-border shrink-0 flex gap-2"
-            style={{ paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom, 0px))' }}
+            className="px-6 pt-4 border-t border-bg-border shrink-0 flex gap-2"
+            style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom, 0px))' }}
           >
             {footer}
           </div>

@@ -23,21 +23,21 @@ export function DebtCard({ debt, reminder, onTogglePaid, onEdit, onDelete, onRem
   return (
     <article
       aria-label={`${owedToMe ? 'Me debe' : 'Le debo a'} ${debt.person}${isPaid ? ', saldada' : ''}`}
-      className={`bg-bg-card border rounded-xl px-4 pt-3 pb-1.5 ${isLate ? 'border-accent-red/40' : 'border-bg-border'}`}
+      className={`glass rounded-2xl px-4 pt-3 pb-2 ${isLate ? 'border-accent-red/40' : 'border-bg-border'}`}
     >
       <div className={`flex items-start gap-3 min-w-0 ${isPaid ? 'opacity-70' : ''}`}>
         <div
-          className={`shrink-0 w-9 h-9 rounded-lg flex items-center justify-center ${owedToMe ? 'bg-accent-green/10' : 'bg-accent-red/10'}`}
+          className={`shrink-0 w-10 h-10 rounded-xl border flex items-center justify-center ${owedToMe ? 'bg-emerald-400/10 border-emerald-400/20' : 'bg-rose-400/10 border-rose-400/20'}`}
           aria-hidden="true"
         >
           {owedToMe
-            ? <ArrowDownLeft size={16} className="text-accent-green" />
-            : <ArrowUpRight size={16} className="text-rose-400" />
+            ? <ArrowDownLeft size={20} className="text-emerald-300" />
+            : <ArrowUpRight size={20} className="text-rose-400" />
           }
         </div>
 
         <div className="flex-1 min-w-0">
-          <h3 className={`text-sm font-medium truncate ${isPaid ? 'text-gray-400 line-through' : 'text-white'}`}>
+          <h3 className={`text-base font-semibold truncate ${isPaid ? 'text-gray-400 line-through' : 'text-white'}`}>
             {debt.person}
           </h3>
           <p className="text-xs text-gray-400 truncate">
@@ -45,14 +45,14 @@ export function DebtCard({ debt, reminder, onTogglePaid, onEdit, onDelete, onRem
             {debt.description ? ` · ${debt.description}` : ''}
           </p>
           {debt.due_date && !isPaid && (
-            <p className={`text-xs flex items-center gap-1 mt-0.5 ${isLate ? 'text-rose-400' : 'text-gray-400'}`}>
+            <p className={`text-xs flex items-center gap-1 mt-1 ${isLate ? 'text-rose-400' : 'text-gray-400'}`}>
               <Calendar size={10} aria-hidden="true" />
               {isLate ? `Venció hace ${Math.abs(days!)} día${Math.abs(days!) === 1 ? '' : 's'}` : `Para el ${formatDate(debt.due_date)}`}
             </p>
           )}
         </div>
 
-        <span className={`shrink-0 text-sm font-semibold ${isPaid ? 'text-gray-400' : owedToMe ? 'text-accent-green' : 'text-rose-400'}`}>
+        <span className={`shrink-0 text-base font-semibold ${isPaid ? 'text-gray-400' : owedToMe ? 'text-accent-green' : 'text-rose-400'}`}>
           {formatCOP(debt.amount)}
         </span>
       </div>
@@ -62,23 +62,23 @@ export function DebtCard({ debt, reminder, onTogglePaid, onEdit, onDelete, onRem
           type="button"
           onClick={() => onTogglePaid(debt)}
           aria-label={isPaid ? `Volver a dejar pendiente la deuda de ${debt.person}` : `Marcar como saldada la deuda de ${debt.person}`}
-          className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg border transition-colors ${
+          className={`h-12 inline-flex items-center gap-2 text-sm font-semibold px-4 rounded-2xl border transition-colors ${
             isPaid
               ? 'border-bg-field text-gray-200 hover:border-gray-400'
-              : 'bg-accent-green/10 border-accent-green/40 text-accent-green hover:bg-accent-green/20'
+              : 'bg-emerald-400/15 border-emerald-400/40 text-emerald-300 hover:bg-emerald-400/25'
           }`}
         >
-          {isPaid ? <Undo2 size={12} aria-hidden="true" /> : <Check size={12} aria-hidden="true" />}
+          {isPaid ? <Undo2 size={16} aria-hidden="true" /> : <Check size={16} aria-hidden="true" />}
           {isPaid ? 'Dejar pendiente' : 'Marcar saldada'}
         </button>
 
         <div className="flex items-center shrink-0">
           {!isPaid && <ReminderButton name={debt.person} state={reminder} onClick={() => onReminder(debt)} />}
           <button type="button" onClick={() => onEdit(debt)} className={iconButton} aria-label={`Editar deuda de ${debt.person}`}>
-            <Pencil size={14} aria-hidden="true" />
+            <Pencil size={16} aria-hidden="true" />
           </button>
           <button type="button" onClick={() => onDelete(debt)} className={`${iconButton} hover:text-rose-400`} aria-label={`Eliminar deuda de ${debt.person}`}>
-            <Trash2 size={14} aria-hidden="true" />
+            <Trash2 size={16} aria-hidden="true" />
           </button>
         </div>
       </div>
