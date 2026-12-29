@@ -86,11 +86,11 @@ export function InstallmentForm({ initial, onSave, onClose }: Props) {
         </>
       }
     >
-      <form id="installment-form" onSubmit={handleSubmit} noValidate className="space-y-3">
+      <form id="installment-form" onSubmit={handleSubmit} noValidate className="space-y-4">
         <Field label="Nombre" error={errors.name}>
           {(c) => <input {...c} value={name} onChange={(e) => setName(e.target.value)} placeholder="Ej: Curso de inglés" className={inputClass} required />}
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-4">
           <Field label="Monto total" error={errors.total}>
             {(c) => <AmountInput {...c} value={totalAmount} onValueChange={updateTotal} placeholder="450000" className={inputClass} required />}
           </Field>

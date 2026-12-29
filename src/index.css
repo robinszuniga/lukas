@@ -103,6 +103,11 @@ body::before {
 .no-glass .glass-strong { background-image: none; background-color: #1b1d33; }
 .no-glass .glass-bar { background-color: #0c0d14; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .no-glass .glass-sheet { background-color: #12131e; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* El fondo oscuro detrás de las ventanas tampoco desenfoca sin vidrio */
+.no-glass .backdrop-blur-sm { -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (prefers-reduced-transparency: reduce) {
+  .backdrop-blur-sm { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 
 * {
   scrollbar-width: thin;

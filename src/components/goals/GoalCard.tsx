@@ -33,10 +33,10 @@ export function GoalCard({ goal, onAdd, onEdit, onDelete }: Props) {
 
   return (
     <article aria-label={`Meta ${goal.name}`} className={`glass rounded-2xl p-4 ${done ? 'border-accent-green/40' : 'border-bg-border'}`}>
-      <div className="flex items-start gap-2 mb-3 min-w-0">
+      <div className="flex items-start gap-2 mb-4 min-w-0">
         <span className="text-2xl shrink-0" aria-hidden="true">{goal.emoji}</span>
         <div className="flex-1 min-w-0">
-          <h3 className="text-base font-semibold text-white truncate">{goal.name}</h3>
+          <h3 className="text-base font-semibold text-white break-words">{goal.name}</h3>
           {goal.deadline && <p className="text-xs text-gray-400">Para el {formatDate(goal.deadline)}</p>}
         </div>
         <div className="flex items-center shrink-0">
@@ -85,7 +85,7 @@ export function GoalCard({ goal, onAdd, onEdit, onDelete }: Props) {
       </div>
 
       {adding && (
-        <div className="mt-3">
+        <div className="mt-4">
           <label htmlFor={inputId} className="sr-only">Monto a abonar a {goal.name}</label>
           <div className="flex gap-2">
             <AmountInput
@@ -101,7 +101,7 @@ export function GoalCard({ goal, onAdd, onEdit, onDelete }: Props) {
             <button
               type="button"
               onClick={handleAdd}
-              className="shrink-0 bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 rounded-lg text-sm transition-colors"
+              className="shrink-0 bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm transition-colors"
             >
               Abonar
             </button>

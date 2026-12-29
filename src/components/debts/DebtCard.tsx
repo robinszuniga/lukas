@@ -23,9 +23,9 @@ export function DebtCard({ debt, reminder, onTogglePaid, onEdit, onDelete, onRem
   return (
     <article
       aria-label={`${owedToMe ? 'Me debe' : 'Le debo a'} ${debt.person}${isPaid ? ', saldada' : ''}`}
-      className={`glass rounded-2xl px-4 pt-3 pb-2 ${isLate ? 'border-accent-red/40' : 'border-bg-border'}`}
+      className={`glass rounded-2xl p-4 ${isLate ? 'border-accent-red/40' : 'border-bg-border'}`}
     >
-      <div className={`flex items-start gap-3 min-w-0 ${isPaid ? 'opacity-70' : ''}`}>
+      <div className={`flex items-start gap-4 min-w-0 ${isPaid ? 'opacity-70' : ''}`}>
         <div
           className={`shrink-0 w-10 h-10 rounded-xl border flex items-center justify-center ${owedToMe ? 'bg-emerald-400/10 border-emerald-400/20' : 'bg-rose-400/10 border-rose-400/20'}`}
           aria-hidden="true"
@@ -40,13 +40,13 @@ export function DebtCard({ debt, reminder, onTogglePaid, onEdit, onDelete, onRem
           <h3 className={`text-base font-semibold truncate ${isPaid ? 'text-gray-400 line-through' : 'text-white'}`}>
             {debt.person}
           </h3>
-          <p className="text-xs text-gray-400 truncate">
+          <p className="text-sm text-gray-400 truncate">
             {owedToMe ? 'Me debe' : 'Le debo'}
             {debt.description ? ` · ${debt.description}` : ''}
           </p>
           {debt.due_date && !isPaid && (
-            <p className={`text-xs flex items-center gap-1 mt-1 ${isLate ? 'text-rose-400' : 'text-gray-400'}`}>
-              <Calendar size={10} aria-hidden="true" />
+            <p className={`text-sm flex items-center gap-1 mt-1 ${isLate ? 'text-rose-400' : 'text-gray-400'}`}>
+              <Calendar size={12} aria-hidden="true" />
               {isLate ? `Venció hace ${Math.abs(days!)} día${Math.abs(days!) === 1 ? '' : 's'}` : `Para el ${formatDate(debt.due_date)}`}
             </p>
           )}
@@ -69,7 +69,7 @@ export function DebtCard({ debt, reminder, onTogglePaid, onEdit, onDelete, onRem
           }`}
         >
           {isPaid ? <Undo2 size={16} aria-hidden="true" /> : <Check size={16} aria-hidden="true" />}
-          {isPaid ? 'Dejar pendiente' : 'Marcar saldada'}
+          {isPaid ? 'Dejar pendiente' : 'Saldar'}
         </button>
 
         <div className="flex items-center shrink-0">

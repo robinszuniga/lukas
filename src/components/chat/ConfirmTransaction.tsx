@@ -14,7 +14,7 @@ interface Props {
 }
 
 const fieldClass =
-  'w-full min-w-0 h-12 bg-white/[0.06] border border-bg-field rounded-2xl px-3 text-sm text-white placeholder-gray-450 outline-none focus:border-accent-indigo'
+  'w-full min-w-0 h-12 bg-white/[0.06] border border-bg-field rounded-2xl px-4 text-sm text-white placeholder-gray-450 outline-none focus:border-accent-indigo'
 
 export function ConfirmTransaction({ data, onConfirm, onEdit, onCancel, loading }: Props) {
   const isIncome = data.type === 'income'
@@ -22,11 +22,11 @@ export function ConfirmTransaction({ data, onConfirm, onEdit, onCancel, loading 
 
   return (
     <div role="group" aria-label={`Movimiento por confirmar: ${data.description}`} className="bg-white/[0.06] border border-bg-border rounded-xl p-4 mt-2">
-      <p className="text-xs text-gray-400 mb-3 flex items-center gap-1">
+      <p className="text-xs text-gray-400 mb-4 flex items-center gap-1">
         <Edit3 size={10} aria-hidden="true" /> Revisa antes de guardar
       </p>
 
-      <div className="grid grid-cols-2 gap-3 mb-4">
+      <div className="grid grid-cols-2 gap-4 mb-4">
         <div className="min-w-0">
           <label htmlFor={`${id}-tipo`} className="text-xs text-gray-400 block mb-1">Tipo</label>
           <select id={`${id}-tipo`} value={data.type} onChange={(e) => onEdit('type', e.target.value as ParsedTransaction['type'])} className={fieldClass}>
@@ -71,7 +71,7 @@ export function ConfirmTransaction({ data, onConfirm, onEdit, onCancel, loading 
           type="button"
           onClick={onConfirm}
           disabled={loading}
-          className="flex-1 flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium py-3 rounded-lg transition-colors disabled:opacity-60"
+          className="flex-1 flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium py-4 rounded-lg transition-colors disabled:opacity-60"
         >
           <Check size={14} aria-hidden="true" />
           {loading ? 'Guardando…' : 'Confirmar'}

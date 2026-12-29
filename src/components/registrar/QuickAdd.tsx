@@ -82,7 +82,7 @@ export function QuickAdd() {
           type="button"
           aria-pressed={!isIncome}
           onClick={() => setType('expense')}
-          className={`h-10 rounded-xl text-sm font-medium transition-colors ${!isIncome ? 'bg-accent-red/20 text-rose-300 ring-1 ring-inset ring-rose-400/40' : 'text-gray-400'}`}
+          className={`h-12 rounded-xl text-sm font-medium transition-colors ${!isIncome ? 'bg-accent-red/20 text-rose-300 ring-1 ring-inset ring-rose-400/40' : 'text-gray-400'}`}
         >
           Gasto
         </button>
@@ -90,7 +90,7 @@ export function QuickAdd() {
           type="button"
           aria-pressed={isIncome}
           onClick={() => setType('income')}
-          className={`h-10 rounded-xl text-sm font-medium transition-colors ${isIncome ? 'bg-accent-green/20 text-emerald-300 ring-1 ring-inset ring-emerald-400/40' : 'text-gray-400'}`}
+          className={`h-12 rounded-xl text-sm font-medium transition-colors ${isIncome ? 'bg-accent-green/20 text-emerald-300 ring-1 ring-inset ring-emerald-400/40' : 'text-gray-400'}`}
         >
           Ingreso
         </button>
@@ -109,14 +109,14 @@ export function QuickAdd() {
             placeholder="0"
             aria-invalid={error && amount === null ? true : undefined}
             aria-describedby={error ? `${id}-error` : undefined}
-            className={`flex-1 bg-transparent text-display font-bold tracking-tight outline-none placeholder-gray-450 min-w-0 ${isIncome ? 'text-emerald-300' : 'text-white'}`}
+            className={`flex-1 bg-transparent text-display font-bold tracking-tight rounded-xl outline-none placeholder-gray-450 min-w-0 ${isIncome ? 'text-emerald-300' : 'text-white'}`}
           />
         </div>
       </div>
 
       <div>
         <p id={`${id}-cat`} className="text-xs font-semibold text-gray-400 uppercase tracking-[0.08em] mb-2">Categoría</p>
-        <div role="group" aria-labelledby={`${id}-cat`} className="grid grid-cols-4 gap-2">
+        <div role="group" aria-labelledby={`${id}-cat`} className="grid grid-cols-3 gap-2">
           {CATEGORIES.map((c) => {
             const active = category === c
             return (
@@ -126,7 +126,7 @@ export function QuickAdd() {
                 aria-label={c}
                 aria-pressed={active}
                 onClick={() => { setCategory(c); setError(null) }}
-                className={`flex flex-col items-center justify-center gap-1 h-16 rounded-2xl border text-xs leading-tight transition-colors min-w-0 ${
+                className={`flex flex-col items-center justify-center gap-1 h-16 rounded-2xl border text-xs leading-4 transition-colors min-w-0 ${
                   active
                     ? 'bg-indigo-500/20 border-indigo-400 text-white shadow-[0_0_16px_rgba(99,102,241,0.3)]'
                     : 'bg-white/[0.05] border-white/[0.10] text-gray-300 active:bg-white/[0.08]'

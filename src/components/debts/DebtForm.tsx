@@ -48,7 +48,7 @@ export function DebtForm({ initial, onSave, onClose }: Props) {
       type="button"
       aria-pressed={type === value}
       onClick={() => setType(value)}
-      className={`py-3 rounded-lg text-sm font-medium transition-colors border ${
+      className={`py-4 rounded-lg text-sm font-medium transition-colors border ${
         type === value ? activeClass : 'bg-white/[0.06] border-bg-field text-gray-400 hover:text-gray-200'
       }`}
     >
@@ -67,7 +67,7 @@ export function DebtForm({ initial, onSave, onClose }: Props) {
         </>
       }
     >
-      <form id="debt-form" onSubmit={handleSubmit} noValidate className="space-y-3">
+      <form id="debt-form" onSubmit={handleSubmit} noValidate className="space-y-4">
         <div role="group" aria-label="Tipo de deuda" className="grid grid-cols-2 gap-2">
           {typeButton('owed_to_me', 'Me deben', '↙', 'bg-accent-green/20 border-accent-green/60 text-accent-green')}
           {typeButton('i_owe', 'Yo debo', '↗', 'bg-accent-red/20 border-accent-red/60 text-rose-400')}

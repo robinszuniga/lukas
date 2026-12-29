@@ -62,7 +62,7 @@ export function InstallmentCard({
       aria-label={`Cuota ${inst.name}`}
       className={`glass rounded-2xl p-4 ${done ? 'border-accent-green/40' : isLate ? 'border-accent-red/40' : 'border-bg-border'}`}
     >
-      <div className="flex items-start justify-between gap-2 mb-3 min-w-0">
+      <div className="flex items-start justify-between gap-2 mb-4 min-w-0">
         <div className="min-w-0 flex-1">
           <h3 className="text-base font-semibold text-white truncate">{inst.name}</h3>
           {inst.notes && <p className="text-xs text-gray-400 mt-1 truncate">{inst.notes}</p>}
@@ -79,7 +79,7 @@ export function InstallmentCard({
         )}
       </div>
 
-      <div className="mb-3">
+      <div className="mb-4">
         <div className="flex justify-between text-xs text-gray-400 mb-1">
           <span>{inst.paid_months} de {inst.total_months} cuotas</span>
           <span className={done ? 'text-accent-green' : ''}>{Math.round(pct)}%</span>
@@ -100,7 +100,7 @@ export function InstallmentCard({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-gray-400">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-gray-400">
         <div className="flex items-center gap-2 min-w-0">
           {editingAmount ? (
             <div className="flex items-center gap-1">
@@ -111,7 +111,7 @@ export function InstallmentCard({
                 autoFocus
                 aria-label={`Nuevo monto mensual de ${inst.name}`}
                 aria-invalid={amountError || undefined}
-                className={`w-32 h-12 bg-white/[0.06] border rounded-2xl px-3 text-base text-white outline-none ${amountError ? 'border-accent-red' : 'border-accent-indigo'}`}
+                className={`w-32 h-12 bg-white/[0.06] border rounded-2xl px-4 text-base text-white outline-none ${amountError ? 'border-accent-red' : 'border-accent-indigo'}`}
               />
               <button type="button" onClick={saveAmount} aria-label="Guardar monto" className={`${iconButton} text-emerald-300`}><Check size={20} aria-hidden="true" /></button>
               <button type="button" onClick={() => { setEditingAmount(false); setAmountError(false) }} aria-label="Cancelar" className={iconButton}><X size={20} aria-hidden="true" /></button>
@@ -124,7 +124,7 @@ export function InstallmentCard({
                 <button
                   type="button"
                   onClick={() => { setAmountValue(toInputAmount(inst.monthly_amount)); setEditingAmount(true) }}
-                  className={`${iconButton} w-8 h-8`}
+                  className={iconButton}
                   aria-label={`Cambiar monto mensual de ${inst.name}`}
                 >
                   <Pencil size={16} aria-hidden="true" />
@@ -154,16 +154,16 @@ export function InstallmentCard({
       </div>
       {amountError && <p role="alert" className="text-xs text-rose-400 mt-1">Monto inválido</p>}
 
-      <div className="mt-3 pt-2 border-t border-bg-border flex items-center justify-between gap-2">
+      <div className="mt-4 pt-2 border-t border-bg-border flex items-center justify-between gap-2">
         {inst.paid_months > 0 ? (
           <button
             type="button"
             onClick={() => setShowHistory((p) => !p)}
             aria-expanded={showHistory}
             aria-controls={historyId}
-            className="flex items-center gap-1 text-xs text-gray-400 hover:text-gray-200 transition-colors py-2 min-w-0"
+            className="flex items-center gap-1 min-h-12 text-sm text-gray-300 hover:text-white transition-colors min-w-0"
           >
-            {showHistory ? <ChevronUp size={12} aria-hidden="true" /> : <ChevronDown size={12} aria-hidden="true" />}
+            {showHistory ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
             <span className="truncate">
               {showHistory ? 'Ocultar pagos' : `Ver pagos (${inst.paid_months})`}
             </span>

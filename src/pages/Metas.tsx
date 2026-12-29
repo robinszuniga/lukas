@@ -30,8 +30,8 @@ export function Metas() {
   return (
     <div className="px-4 pt-6">
       <Header
-        title="Metas de ahorro"
-        subtitle="Tus objetivos"
+        title="Metas"
+        subtitle="Tus metas de ahorro"
         showMonth={false}
         right={
           <>
@@ -51,7 +51,7 @@ export function Metas() {
       />
 
       {loading ? (
-        <div className="space-y-3" aria-hidden="true">
+        <div className="space-y-4" aria-hidden="true">
           {[1, 2].map((i) => <div key={i} className="h-32 glass rounded-2xl animate-pulse" />)}
         </div>
       ) : goals.length === 0 ? (
@@ -60,7 +60,7 @@ export function Metas() {
           <p className="text-sm">Crea una meta de ahorro con el botón +</p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {goals.map((g) => (
             <GoalCard key={g.id} goal={g} onAdd={addToGoal} onEdit={setEditing} onDelete={deleteGoal} />
           ))}

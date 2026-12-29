@@ -62,7 +62,7 @@ export function GoalForm({ initial, onSave, onClose }: Props) {
         </>
       }
     >
-      <form id="goal-form" onSubmit={handleSubmit} noValidate className="space-y-3">
+      <form id="goal-form" onSubmit={handleSubmit} noValidate className="space-y-4">
         <div>
           <p id="goal-emoji-label" className="text-xs text-gray-400 mb-2">Icono</p>
           <div role="group" aria-labelledby="goal-emoji-label" className="flex flex-wrap gap-2">
@@ -87,7 +87,7 @@ export function GoalForm({ initial, onSave, onClose }: Props) {
           {(c) => <input {...c} value={name} onChange={(e) => setName(e.target.value)} placeholder="Ej: Viaje a Cartagena" className={inputClass} required />}
         </Field>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-4">
           <Field label="Meta total" error={errors.target}>
             {(c) => <AmountInput {...c} value={targetAmount} onValueChange={setTargetAmount} placeholder="3000000" className={inputClass} required />}
           </Field>

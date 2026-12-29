@@ -53,15 +53,17 @@ Los datos viven solo en el dispositivo: no hay cuentas, servidores ni sincroniza
 
 - Los importes se guardan como números simples, sin moneda. La preferencia de moneda (COP por defecto, más USD, EUR, MXN, PEN, CLP, ARS) cambia símbolo, separadores y si se aceptan centavos; **no convierte ni altera** lo guardado.
 - Al escribir se aceptan miles con punto o coma en grupos de tres (`12.000`, `1,234,567`). En monedas sin centavos se rechaza `12,5` o `12.5` (antes se leían como 125). Se rechazan negativos, letras y cero.
-- Todos los campos de monto (`AmountInput`) ponen los puntos de miles mientras se escribe (`32000` → `32.000`), sin mover el cursor aunque se escriba en medio del número, y al editar muestran el monto guardado igual (`50.000`). En monedas con centavos se deja el número como se escribe.
+- Todos los campos de monto (`AmountInput`, lógica en `src/lib/amountTyping.ts`) ponen los puntos de miles mientras se escribe (`32000` → `32.000`), y al editar muestran el monto guardado igual (`50.000`). El cursor queda tras la misma cifra aunque se escriba o se borre en medio; borrar un punto de miles solo mueve el cursor antes del punto. Lo tecleado en monedas sin centavos se queda en cifras (un punto o coma tecleado se ignora, así `12.500` se escribe tal cual).
+- Al **pegar**: si el texto es un monto válido se muestra con formato (`$ 50.000,00` → `50.000`); si no, se deja tal cual y al guardar sale «Monto inválido» (`12,5` nunca se vuelve 1.250). En monedas con centavos los decimales se escriben normalmente (`12.50`).
+- Un saldo negativo se precarga con su signo (`-50.000`): como no se aceptan negativos, al guardar sale «Monto inválido» y el saldo no cambia de signo sin aviso.
 - El CSV del historial exporta el monto plano (punto decimal, sin miles) y una columna «Moneda».
 
 ### Diseño
 
-- **Jerarquía visual**: en Hoy lo único grande y con brillo es el saldo libre; debajo, lo que falta pagar con su botón a mano; lo demás va en tarjetas iguales.
+- **Jerarquía visual**: en Hoy lo único grande y con brillo es el saldo libre (48 px siempre que quepa en la tarjeta; se mide con la fuente real, y solo si no cabe baja a 32); debajo, lo que falta pagar con su botón a mano; lo demás va en tarjetas iguales.
 - **Escala tipográfica** (1,25 redondeada): 12/16, 14/20, 16/24, 20/28, 32/40 y 48/56 (`text-xs`, `text-sm`, `text-base`, `text-xl`, `text-title`, `text-display`). Títulos en Space Grotesk, texto y montos en Inter con cifras del mismo ancho. Las fuentes van incluidas en la app (solo el juego latino, unos 70 KB), así funcionan sin internet.
-- **Cuadrícula de 8 puntos**: espacios, alturas y radios en múltiplos de 8 (4 solo para detalles finos). Botones y zonas táctiles de 48 px.
-- **Vidrio en capas** (`src/index.css`): `.glass` tarjetas, `.glass-strong` el saldo libre, `.glass-bar` y `.glass-sheet` barra de abajo, ventanas y avisos. Solo estas últimas desenfocan lo que pasa por detrás; las tarjetas son translúcidas sin desenfoque (detrás solo hay luz suave), para no gastar batería.
+- **Cuadrícula de 8 puntos**: espacios, alturas y radios en múltiplos de 8 (4 solo para detalles finos). Botones, pestañas, chips y filas tocables de 48 px. Excepción a propósito: un elemento dentro de otro con 4 px de margen usa radio 12 (16 − 4) para que las curvas queden paralelas.
+- **Vidrio en capas** (`src/index.css`): `.glass` tarjetas, `.glass-strong` lo más importante de cada pantalla (el saldo libre en Hoy, el monto en Registrar), `.glass-bar` y `.glass-sheet` barra de abajo, ventanas y avisos. Solo estas últimas desenfocan lo que pasa por detrás; las tarjetas son translúcidas sin desenfoque (detrás solo hay luz suave), para no gastar batería.
 - **Luz ambiental**: manchas índigo, cian y violeta fijas detrás del contenido, nunca encima del texto. Contraste medido sobre la app: todo el texto ≥ 4,5:1.
 - **Imagen a pantalla completa** en la bienvenida (`src/assets/bienvenida.webp`, una aurora abstracta generada). Para usar otra foto basta reemplazar ese archivo.
 - **Sin vidrio**: Ajustes → Apariencia → «Efecto vidrio» lo apaga en ese dispositivo y todo queda con fondos sólidos. También se usan fondos sólidos si el sistema pide menos transparencia o el navegador no desenfoca.

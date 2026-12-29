@@ -121,7 +121,7 @@ export function Historial() {
       />
 
       {summary && (
-        <dl className="flex flex-wrap gap-x-4 gap-y-1 mb-3 text-sm" aria-label={`Totales de ${monthLabel(month)}`}>
+        <dl className="flex flex-wrap gap-x-4 gap-y-1 mb-4 text-sm" aria-label={`Totales de ${monthLabel(month)}`}>
           <div className="flex gap-1">
             <dt className="text-gray-400">Ingresos</dt>
             <dd className="text-accent-green font-medium">{formatCOP(summary.income)}</dd>
@@ -139,20 +139,20 @@ export function Historial() {
 
       {topCategories.length > 0 && !search && !category && (
         <section aria-label="Categorías con más gasto" className="glass rounded-3xl p-4 mb-4 space-y-2">
-          <h2 className="text-xs text-gray-400 uppercase tracking-wide">En qué se fue</h2>
+          <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-[0.08em]">En qué se fue</h2>
           {topCategories.map((c) => (
             <button
               key={c.category}
               type="button"
               onClick={() => setCategory(c.category)}
               aria-label={`${c.category}: ${formatCOP(c.total)}. Filtrar por esta categoría`}
-              className="w-full text-left py-1"
+              className="w-full min-h-12 flex flex-col justify-center text-left"
             >
-              <div className="flex items-center justify-between text-xs mb-1 gap-2">
+              <div className="flex items-center justify-between text-sm mb-2 gap-2">
                 <span className="text-gray-200 truncate flex items-center gap-2"><CategoryIcon category={c.category} size={16} className="text-indigo-200 shrink-0" />{c.category}</span>
                 <span className="text-gray-200 shrink-0">{formatCOP(c.total)}</span>
               </div>
-              <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden" aria-hidden="true">
+              <div className="w-full h-2 bg-white/[0.06] rounded-full overflow-hidden" aria-hidden="true">
                 <div className="h-full rounded-full" style={{ width: `${maxCat ? (c.total / maxCat) * 100 : 0}%`, background: CATEGORY_COLORS[c.category] }} />
               </div>
             </button>
